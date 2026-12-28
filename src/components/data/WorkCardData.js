@@ -36,6 +36,22 @@ const WorkCardData = [
     source: null,
     tools: "Tools Used: React Native Web, Expo, Firebase Auth, Firestore, Firebase Cloud Messaging, PWA, Vercel for deployment",
   },
+  {
+    cover: require("../../assets/AC1.jpg"),
+    screenshots: [
+      require("../../assets/AC1.jpg"),
+      require("../../assets/AC2.jpg"),
+      require("../../assets/AC3.jpg"),
+      require("../../assets/AC4.jpg"),
+      require("../../assets/AC5.jpg"),
+    ],
+    category: "3D web app",
+    title: "Agent Camp",
+    text: "A 3D campsite that shows my Claude Code sessions as animals. Working sessions sit at the workshop benches, sessions running subagents gather at the campfire, and ones waiting for me line up at the cabin. Idle animals nap, fish, play chess, shoot arrows, pass a ball, ride the bike path, or skate the half-pipe. The public demo runs on sample animals.",
+    view: "https://agent-camp.vercel.app/",
+    source: null,
+    tools: "Tools Used: React, TypeScript, Three.js, React Three Fiber, Zustand, Vite, Vercel for deployment",
+  },
 ];
 
 export default WorkCardData;
