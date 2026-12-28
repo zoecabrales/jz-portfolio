@@ -13,7 +13,9 @@ import FigmaSection from "../components/Figma/FigmaSection";
 import "../components/common/SectionHeadingStyles.css";
 
 // Mobile projects (MobileCardData) are hidden for now.
-const FeaturedProjects = WorkCardData;
+const FeaturedProjects = WorkCardData.filter(
+  ({ showOnHome }) => showOnHome !== false
+);
 
 const Home = () => {
   return (

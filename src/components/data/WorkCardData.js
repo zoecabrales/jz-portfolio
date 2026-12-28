@@ -47,6 +47,8 @@ const WorkCardData = [
     ],
     category: "3D web app",
     title: "Agent Camp",
+    // Home already has the live Agent Camp demo, so this card is on the Projects page only.
+    showOnHome: false,
     text: "A 3D campsite that shows my Claude Code sessions as animals. Working sessions sit at the workshop benches, sessions running subagents gather at the campfire, and ones waiting for me line up at the cabin. Idle animals nap, fish, play chess, shoot arrows, pass a ball, ride the bike path, or skate the half-pipe. The public demo runs on sample animals.",
     view: "https://agent-camp.vercel.app/",
     source: null,
