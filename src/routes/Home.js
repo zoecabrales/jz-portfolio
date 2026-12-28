@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar/Navbar";
 import HeroImg from "../components/Home/HeroImg";
+import LiveDemo from "../components/LiveDemo/LiveDemo";
 import Footer from "../components/Footer/Footer";
 import About from "../components/About/AboutContent";
 import Exp from "../components/data/Exp";
@@ -19,6 +20,7 @@ const Home = () => {
     <div>
       <Navbar />
       <HeroImg />
+      <LiveDemo />
       <section
         className="work-container"
         aria-labelledby="selected-projects-title"
