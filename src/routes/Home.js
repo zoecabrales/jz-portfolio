@@ -9,7 +9,6 @@ import Exp from "../components/data/Exp";
 import WorkCardData from "../components/data/WorkCardData";
 import WorkCard from "../components/Cards/WorkCard/WorkCard";
 import YouTubeSection from "../components/YouTube/YouTubeSection";
-import FigmaSection from "../components/Figma/FigmaSection";
 import "../components/common/SectionHeadingStyles.css";
 
 // Mobile projects (MobileCardData) are hidden for now.
@@ -49,7 +48,6 @@ const Home = () => {
       <LiveDemo />
       <Exp />
       <About />
-      <FigmaSection />
       <YouTubeSection />
       <Footer />
     </div>
