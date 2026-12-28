@@ -88,9 +88,9 @@ const WorkCard = ({
                 className="project-external-link"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${title} demo`}
+                aria-label={`Visit ${title} live site`}
               >
-                Demo
+                Live Site
               </a>
             )}
           </div>

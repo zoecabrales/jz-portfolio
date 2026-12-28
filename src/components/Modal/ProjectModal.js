@@ -130,7 +130,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Live Demo
+                  Visit Live Site
                 </a>
               )}
             </div>
