@@ -1,24 +1,37 @@
 import React from "react";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import Home from "./routes/Home";
-import About from "./routes/About";
-import Contact from "./routes/Contact";
-import Project from "./routes/Project";
-import WorkExp from "./routes/WorkExp";
-import Certs from "./routes/Certs";
 
 import "./index.css";
+
+// Pages from before the site became one page, so old links keep working.
+const OLD_PAGES = {
+  "/project": "#projects",
+  "/work": "#experience",
+  "/about": "#about",
+  "/certifications": "#certifications",
+  "/contact": "#contact",
+};
 
 const App = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/about" element={<About />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/project" element={<Project />} />
-      <Route path="/work" element={<WorkExp />} />
-      <Route path="/certifications" element={<Certs />} />
+      {Object.entries(OLD_PAGES).map(([path, hash]) => (
+        <Route
+          key={path}
+          path={path}
+          element={
+            <Navigate
+              to={{ pathname: "/", hash }}
+              state={{ redirected: true }}
+              replace
+            />
+          }
+        />
+      ))}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };

@@ -49,18 +49,6 @@
   line-height: 1.6;
 }
 
-.projects-all-link {
-  display: inline-block;
-  margin-left: 0.35rem;
-  color: var(--accent-color);
-  font-weight: 600;
-  text-underline-offset: 4px;
-}
-
-.projects-all-link:hover {
-  text-decoration: underline;
-}
-
 .project-container {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

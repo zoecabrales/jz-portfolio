@@ -4,11 +4,21 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ThemeToggleButton from "../Button/ThemeButton";
 import { useTheme } from "../../context/ThemeContext";
+import useActiveSection from "../../hooks/useActiveSection";
+
+const SECTIONS = [
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
+const SECTION_IDS = SECTIONS.map(({ id }) => id);
 
 const Navbar = () => {
   const [click, setClick] = useState(false);
   const handleClick = () => setClick(!click);
   const { theme } = useTheme();
+  const activeSection = useActiveSection(SECTION_IDS);
 
   const [color, setColor] = useState(false);
   useEffect(() => {
@@ -27,26 +37,18 @@ const Navbar = () => {
         id="primary-navigation"
         className={`nav-menu ${click ? "active" : ""}`}
       >
-        <li>
-          <Link to="/project" onClick={() => setClick(false)} className={theme}>
-            Projects
-          </Link>
-        </li>
-        <li>
-          <Link to="/about" onClick={() => setClick(false)} className={theme}>
-            About
-          </Link>
-        </li>
-        <li>
-          <Link to="/work" onClick={() => setClick(false)} className={theme}>
-            Work Experiences
-          </Link>
-        </li>
-        {/* <li>
-          <Link to="/contact" onClick={() => setClick(false)}>
-            Contact
-          </Link>
-        </li> */}
+        {SECTIONS.map(({ id, label }) => (
+          <li key={id}>
+            <Link
+              to={`/#${id}`}
+              onClick={() => setClick(false)}
+              className={theme}
+              aria-current={activeSection === id ? "location" : undefined}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
       <div className="theme-toggle-container">
         <ThemeToggleButton />

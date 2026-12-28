@@ -5,9 +5,9 @@ import ExpCardData from "../data/ExpCardData";
 const Exp = () => {
   return (
     <div className="exp">
-      <h1 className="section-heading exp-heading">
+      <h2 className="section-heading exp-heading">
         Professional Work Experiences
-      </h1>
+      </h2>
       <div className="exp-card-container">
         {ExpCardData.map((value, index) => {
           return (

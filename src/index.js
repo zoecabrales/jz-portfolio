@@ -3,7 +3,7 @@ import ReactDOM from "react-dom";
 import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
-import ScrollToTop from "./hooks/scrollToTop";
+import ScrollToSection from "./hooks/ScrollToSection";
 import { ThemeProvider } from "./context/ThemeContext";
 
 // const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -11,7 +11,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 ReactDOM.render(
   <ThemeProvider>
     <BrowserRouter>
-      <ScrollToTop />
+      <ScrollToSection />
       <App />
     </BrowserRouter>
   </ThemeProvider>,

@@ -19,10 +19,10 @@ const HeroImg = () => {
             I build thoughtful, user-friendly web and mobile experiences.
           </p>
           <div className="hero-actions">
-            <Link to="/project" className="hero-link hero-link-primary">
+            <Link to="/#projects" className="hero-link hero-link-primary">
               View Projects
             </Link>
-            <Link to="/contact" className="hero-link hero-link-secondary">
+            <Link to="/#contact" className="hero-link hero-link-secondary">
               Contact Me
             </Link>
             <a

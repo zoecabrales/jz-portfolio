@@ -92,6 +92,14 @@
     color: var(--accent-contrast);
 }
 
+.header.dark .nav-menu li a[aria-current] {
+    color: var(--accent-color);
+}
+
+.header.light .nav-menu li a[aria-current] {
+    color: var(--accent-contrast);
+}
+
 .theme-toggle-container {
     display: flex;
     align-items: center;

@@ -42,7 +42,7 @@ const certifications = [
   },
 ];
 
-const CertCard = ({ heading }) => {
+const CertCard = () => {
   const { theme } = useTheme();
   const [hoveredCert, setHoveredCert] = useState(null);
   const cardRefs = useRef({});
@@ -76,9 +76,8 @@ const CertCard = ({ heading }) => {
   }, []);
 
   return (
-    <div className="heading">
-      <h1 className="section-heading">My Digital Certifications</h1>
-      <h2>{heading}</h2>
+    <div id="certifications" className="heading">
+      <h2 className="section-heading">My Digital Certifications</h2>
       <h4
         style={{ marginTop: "50px" }}
         data-aos="fade-up"

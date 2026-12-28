@@ -24,6 +24,11 @@ body.light {
   --border-color: rgba(20, 30, 40, 0.14);
 }
 
+html {
+  /* Keeps a section's heading clear of the fixed navbar. */
+  scroll-padding-top: 3rem;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
