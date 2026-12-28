@@ -1,43 +1,46 @@
 import "./HeroImgStyles.css";
 
 import React from "react";
-import IntroImg2 from "../../assets/home-bg2.jpg";
-import Avatar2 from "../../assets/avatar.png";
 import { Link } from "react-router-dom";
+import Avatar from "../../assets/avatar.jpg";
+import { RESUME_URL } from "../data/links";
 
 const HeroImg = () => {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="mask">
-        <img className="intro-img" src={IntroImg2} alt="" />
-      </div>
-      <div className="content">
+      <div className="page-wrap hero-inner">
         <div className="hero-copy">
-          <p className="hero-eyebrow">SOFTWARE DEVELOPER</p>
-          <h1 id="hero-title">Hi, I’m Jireh.</h1>
+          <h1 id="hero-title">
+            Hi, I’m Jireh. <span>I build web and mobile apps.</span>
+          </h1>
           <p className="hero-description">
-            I build thoughtful, user-friendly web and mobile experiences.
+            Software developer in Cebu, Philippines, working with React, React
+            Native, Firebase and ServiceNow.
           </p>
           <div className="hero-actions">
-            <Link to="/#projects" className="hero-link hero-link-primary">
-              View Projects
+            <Link to="/#projects" className="btn">
+              View projects
             </Link>
-            <Link to="/#contact" className="hero-link hero-link-secondary">
-              Contact Me
+            <Link to="/#contact" className="btn btn-outline">
+              Contact me
             </Link>
             <a
-              href="https://drive.google.com/file/d/1sf0k4StPm2lKF3TPjx6-XOi3gnVNLtMy/view?usp=sharing"
+              href={RESUME_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-resume"
+              className="text-link"
             >
-              My Resume
+              Resume
             </a>
           </div>
         </div>
-        <div className="avatar">
-          <img src={Avatar2} alt="Portrait of Jireh" />
-        </div>
+        <img
+          className="hero-portrait"
+          src={Avatar}
+          alt="Portrait of Jireh"
+          width="800"
+          height="800"
+        />
       </div>
     </section>
   );

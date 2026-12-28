@@ -2,7 +2,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   background-color: var(--page-bg);
@@ -15,7 +15,7 @@
 
 .modal-container {
   background-color: var(--page-bg);
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
   overflow-y: auto;
@@ -29,7 +29,7 @@
   top: 20px;
   right: 20px;
   background: var(--surface-bg);
-  border: 2px solid var(--border-color);
+  border: 1px solid var(--border-color);
   color: var(--text-primary);
   font-size: 32px;
   cursor: pointer;
@@ -41,12 +41,10 @@
   justify-content: center;
   border-radius: 50%;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
 }
 
 .modal-close-btn:hover {
   background: rgba(var(--accent-rgb), 0.14);
-  transform: translateY(-2px);
   border-color: var(--accent-color);
 }
 
@@ -57,24 +55,14 @@
 }
 
 .modal-title {
-  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  padding-right: 60px;
   font-size: 2rem;
-  margin-bottom: 20px;
-  text-align: center;
-  position: relative;
-  padding-bottom: 15px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
-.modal-title:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 3px;
-  background: linear-gradient(90deg, transparent 0%, var(--accent-color) 50%, transparent 100%);
-}
 
 .modal-image-main {
   width: 100%;
@@ -125,8 +113,6 @@
 
 .thumbnail.active {
   border-color: var(--accent-color);
-  transform: scale(1.05);
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.3);
 }
 
 .thumbnail img {
@@ -144,23 +130,9 @@
 
 .modal-description h3,
 .modal-tech h3 {
-  color: var(--text-primary);
-  margin-bottom: 10px;
-  font-size: 1.3rem;
-  position: relative;
-  display: inline-block;
-  padding-bottom: 5px;
-}
-
-.modal-description h3:after,
-.modal-tech h3:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--border-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .modal-description p,
@@ -172,42 +144,14 @@
 
 .modal-actions {
   display: flex;
-  justify-content: center;
-  gap: 20px;
-}
-
-.modal-btn {
-  padding: 12px 25px;
-  background: var(--surface-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 30px;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(5px);
-  min-width: 150px;
-  text-align: center;
-}
-
-.modal-btn:hover {
-  background: var(--accent-color);
-  border-color: var(--accent-color);
-  color: var(--accent-foreground);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { transform: translateY(50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
 }
 
 /* Responsive styles */
@@ -262,10 +206,6 @@
     gap: 10px;
   }
 
-  .modal-btn {
-    width: 100%;
-  }
-
   .modal-close-btn {
     top: 10px;
     right: 10px;
@@ -284,8 +224,7 @@
   .modal-container,
   .modal-close-btn,
   .thumbnail,
-  .modal-image-main img,
-  .modal-btn {
+  .modal-image-main img {
     animation: none;
     transition: none;
   }

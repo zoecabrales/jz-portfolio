@@ -107,7 +107,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
 
             <div className="modal-tech">
               <h3>Technologies</h3>
-              <p>{tools}</p>
+              <p>{tools?.replace(/^Tools Used:\s*/i, "")}</p>
             </div>
           </div>
 
@@ -116,21 +116,21 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
               {source && (
                 <a
                   href={source}
-                  className="modal-btn"
+                  className="btn btn-outline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View Code
+                  View code
                 </a>
               )}
               {view && (
                 <a
                   href={view}
-                  className="modal-btn"
+                  className="btn"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Visit Live Site
+                  Visit live site
                 </a>
               )}
             </div>

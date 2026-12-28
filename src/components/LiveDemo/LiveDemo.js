@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import preview from "../../assets/agent-camp.jpg";
 import "./LiveDemo.css";
-import "../common/SectionHeadingStyles.css";
 
 const DEMO_URL = "https://agent-camp.vercel.app";
 // The camp and its side list are too cramped to use below this width.
@@ -36,12 +35,12 @@ const LiveDemo = () => {
   }, []);
 
   return (
-    <section className="live-demo" aria-labelledby="live-demo-title">
-      <div className="live-demo-inner">
-        <h2 id="live-demo-title" className="section-heading project-heading">
-          Agent Camp
+    <section className="page-section" aria-labelledby="live-demo-title">
+      <div className="page-wrap">
+        <h2 id="live-demo-title" className="section-heading">
+          Try Agent Camp
         </h2>
-        <p className="live-demo-intro">
+        <p className="section-intro">
           AI is changing how we build software, so I put it to work as my
           assistant while I set the direction and check the results. Agent Camp
           shows my Claude Code sessions as animals at a campsite: working,

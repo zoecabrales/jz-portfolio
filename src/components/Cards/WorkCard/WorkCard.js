@@ -8,6 +8,7 @@ const WorkCard = ({
   screenshots,
   category,
   title,
+  summary,
   text,
   view,
   tools,
@@ -36,9 +37,6 @@ const WorkCard = ({
         className={`project-card ${
           category?.startsWith("Mobile") ? "mobile-project" : ""
         }`}
-        data-aos="fade-up"
-        data-aos-delay="100"
-        data-aos-duration="400"
       >
         {previewImage && (
           <div className="project-preview">
@@ -53,7 +51,7 @@ const WorkCard = ({
         <div className="project-card-content">
           {category && <p className="project-category">{category}</p>}
           <h3 className="project-title">{title}</h3>
-          <p className="project-description">{text}</p>
+          <p className="project-description">{summary || text}</p>
           {technologies?.length > 0 && (
             <ul className="project-technologies" aria-label="Technologies used">
               {technologies.map((technology) => (
@@ -63,7 +61,8 @@ const WorkCard = ({
           )}
           <div className="project-card-actions">
             <button
-              className="project-details-btn"
+              type="button"
+              className="btn btn-outline"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsModalOpen(true);
@@ -74,7 +73,7 @@ const WorkCard = ({
             {sourceUrl && (
               <a
                 href={sourceUrl}
-                className="project-external-link"
+                className="text-link"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View ${title} source code`}
@@ -85,12 +84,12 @@ const WorkCard = ({
             {viewUrl && (
               <a
                 href={viewUrl}
-                className="project-external-link"
+                className="text-link"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Visit ${title} live site`}
               >
-                Live Site
+                Live site
               </a>
             )}
           </div>

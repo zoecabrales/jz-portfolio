@@ -1,103 +1,59 @@
-import React, { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "../common/SectionHeadingStyles.css";
-import {
-  faHtml5,
-  faCss3Alt,
-  faReact,
-  faGithub,
-  faSquareJs,
-  faGoogle,
-  faServicestack,
-  faMicrosoft,
-} from "@fortawesome/free-brands-svg-icons";
+import React from "react";
+import CertData from "../data/CertData";
 import "./AboutContentStyles.css";
 
+const SKILLS = [
+  "React",
+  "React Native",
+  "Expo",
+  "TypeScript",
+  "JavaScript",
+  "HTML",
+  "CSS",
+  "Firebase",
+  "ServiceNow",
+  "GitHub",
+];
+
 const AboutContent = () => {
-  const techIcons = [
-    {
-      icon: faHtml5,
-      label: "HTML",
-      description:
-        "The latest HTML standard defines the structure and presentation of web pages.",
-    },
-    {
-      icon: faCss3Alt,
-      label: "CSS",
-      description:
-        "CSS3 styles web pages, including layout, colors, and fonts.",
-    },
-    {
-      icon: faSquareJs,
-      label: "JavaScript",
-      description: "JavaScript enables interactive web experiences.",
-    },
-    {
-      icon: faReact,
-      label: "React",
-      description:
-        "React is a JavaScript library for building user interfaces.",
-    },
-    {
-      icon: faGithub,
-      label: "GitHub",
-      description:
-        "GitHub is a platform for version control and collaboration using Git.",
-    },
-    {
-      icon: faGoogle,
-      label: "Firebase",
-      description:
-        "Firebase is Google's platform for building mobile and web apps.",
-    },
-    {
-      icon: faServicestack,
-      label: "ServiceNow",
-      description:
-        "ServiceNow is a cloud platform for managing digital workflows.",
-    },
-    {
-      icon: faMicrosoft,
-      label: "VSCode",
-      description:
-        "VSCode is a lightweight code editor developed by Microsoft.",
-    },
-  ];
-
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-
   return (
-    <div className="about">
-      <div className="heading">
-        <h2 className="section-heading" data-aos="fade-up">
-          Who am I?
-        </h2>
-        <p data-aos="fade-up">
-          I have been in the software development industry for 3+ years now.
-          {<br />}
-          Listed below is the tech stack I have learned throughout the course of
-          my career.
-        </p>
+    <section id="about" className="page-section">
+      <div className="page-wrap about-grid">
+        <div>
+          <h2 className="section-heading">About</h2>
+          <p className="section-intro">
+            I’m a software developer with 3+ years of experience. I enjoy
+            discussing new project ideas and design challenges.
+          </p>
+          <h3 className="about-subheading">What I work with</h3>
+          <ul className="about-skills">
+            {SKILLS.map((skill) => (
+              <li key={skill}>{skill}</li>
+            ))}
+          </ul>
+        </div>
+        <div id="certifications">
+          <h3 className="about-subheading">Udemy certificates</h3>
+          <ul className="cert-list">
+            {CertData.map(({ title, instructor, date, length, link }) => (
+              <li key={link}>
+                <a
+                  href={link}
+                  className="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {title}
+                </a>
+                <p>
+                  {instructor}. {length}, {date}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      {/* Tech Icons Section */}
-      <div className="tech-icons-container" data-aos="fade-up">
-        {techIcons.map((tech, index) => (
-          <div
-            key={index}
-            className="tech-icon"
-            onMouseEnter={() => setHoveredIndex(index)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            <FontAwesomeIcon icon={tech.icon} size="2x" />
-            <p>{tech.label}</p>
-            {hoveredIndex === index && (
-              <div className="description-box">{tech.description}</div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
 

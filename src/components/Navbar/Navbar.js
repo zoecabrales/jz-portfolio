@@ -3,7 +3,6 @@ import "./NavbarStyles.css";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ThemeToggleButton from "../Button/ThemeButton";
-import { useTheme } from "../../context/ThemeContext";
 import useActiveSection from "../../hooks/useActiveSection";
 
 const SECTIONS = [
@@ -15,67 +14,69 @@ const SECTIONS = [
 const SECTION_IDS = SECTIONS.map(({ id }) => id);
 
 const Navbar = () => {
-  const [click, setClick] = useState(false);
-  const handleClick = () => setClick(!click);
-  const { theme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
 
-  const [color, setColor] = useState(false);
   useEffect(() => {
-    const changeColor = () => setColor(window.scrollY >= 1);
-    changeColor();
-    window.addEventListener("scroll", changeColor, { passive: true });
-    return () => window.removeEventListener("scroll", changeColor);
+    const update = () => setScrolled(window.scrollY >= 1);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
+  const close = () => setOpen(false);
+
   return (
-    <div className={`header ${color ? "header-bg" : ""} ${theme}`}>
-      <Link to="/" className="header-brand" aria-label="JZ DevHub home">
-        JZ DevHub
-      </Link>
-      <ul
-        id="primary-navigation"
-        className={`nav-menu ${click ? "active" : ""}`}
-      >
-        {SECTIONS.map(({ id, label }) => (
-          <li key={id}>
-            <Link
-              to={`/#${id}`}
-              onClick={() => setClick(false)}
-              className={theme}
-              aria-current={activeSection === id ? "location" : undefined}
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <div className="theme-toggle-container">
+    <header
+      className={`header ${scrolled ? "header-bg" : ""} ${
+        open ? "menu-open" : ""
+      }`}
+    >
+      <div className="header-inner">
+        <Link
+          to="/"
+          className="header-brand"
+          aria-label="JZ DevHub home"
+          onClick={close}
+        >
+          JZ DevHub
+        </Link>
+        <nav aria-label="Sections">
+          <ul
+            id="primary-navigation"
+            className={`nav-menu ${open ? "active" : ""}`}
+          >
+            {SECTIONS.map(({ id, label }) => (
+              <li key={id}>
+                <Link
+                  to={`/#${id}`}
+                  onClick={close}
+                  aria-current={activeSection === id ? "location" : undefined}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <ThemeToggleButton />
+        <button
+          type="button"
+          className="header-button hamburger"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+        >
+          {open ? (
+            <FaTimes size={20} aria-hidden="true" />
+          ) : (
+            <FaBars size={20} aria-hidden="true" />
+          )}
+        </button>
       </div>
-      <button
-        type="button"
-        className="hamburger"
-        onClick={handleClick}
-        aria-label={click ? "Close navigation" : "Open navigation"}
-        aria-expanded={click}
-        aria-controls="primary-navigation"
-      >
-        {click ? (
-          <FaTimes
-            size={20}
-            aria-hidden="true"
-            style={{ color: theme === "light" ? "#333" : "#fff" }}
-          />
-        ) : (
-          <FaBars
-            size={20}
-            aria-hidden="true"
-            style={{ color: theme === "light" ? "#333" : "#fff" }}
-          />
-        )}
-      </button>
-    </div>
+    </header>
   );
 };
 

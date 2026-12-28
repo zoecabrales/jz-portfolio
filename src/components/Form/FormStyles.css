@@ -1,86 +1,79 @@
-.form {
-  padding: clamp(4rem, 7vw, 5.5rem) 1.25rem 1rem;
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 7vw, 6rem);
 }
 
-.form-intro {
-  max-width: 600px;
-  margin: 0 auto;
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  line-height: 1.6;
-  text-align: center;
+.contact-details {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  font-size: 1.1rem;
 }
 
-.form-intro a {
-  text-decoration: underline;
-}
-
-.form label {
-  margin-bottom: 0.5rem;
-  color: var(--text-primary);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.form form {
+.contact-social {
   display: flex;
-  max-width: 600px;
-  flex-direction: column;
-  margin: auto;
-  padding: 2.5rem 0;
-}
-
-.form input,
-.form textarea {
-  margin-bottom: 1.1rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background-color: var(--surface-bg);
-  color: var(--text-primary);
-  font: inherit;
-  font-size: 1rem;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.form input:focus,
-.form textarea:focus {
-  border-color: var(--accent-color);
-  background-color: var(--surface-muted);
-}
-
-.form textarea {
-  min-height: 150px;
-  resize: vertical;
-}
-
-.form .btn {
-  align-self: flex-start;
-}
-
-.or-divider {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
   margin: 1.5rem 0;
 }
 
-.or-divider span {
+.contact-social a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--text-secondary);
-  font-size: 1rem;
-  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
-.resume-download {
+.contact-social a:hover {
+  color: var(--accent-text);
+}
+
+.contact-form {
   display: flex;
-  justify-content: center;
-  margin-bottom: 2rem;
+  flex-direction: column;
+}
+
+.contact-form label {
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.contact-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+}
+
+.contact-note {
+  margin-top: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 740px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .form input,
-  .form textarea {
+  .contact-social a {
     transition: none;
   }
 }
-  

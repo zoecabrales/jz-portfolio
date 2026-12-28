@@ -1,244 +1,56 @@
-.about {
-  width: 100%;
-  padding: clamp(4rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 2rem);
-  background-color: var(--page-bg);
-}
-
-.heading {
-  max-width: 760px;
-  margin: 0 auto 2.5rem;
-  text-align: center;
-}
-
-.about .heading p {
-  max-width: 650px;
-  margin: 0 auto;
-  color: var(--text-secondary);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  line-height: 1.7;
-}
-
-/* Social Media Title */
-.social-media-title {
-  text-align: center;
-  margin-top: 4rem;
-}
-
-.social-media-title h2 {
-  font-size: 2rem;
-  color: var(--text-primary);
-}
-
-/* Container for the YouTube video */
-.video-container {
-  display: flex;
-  justify-content: center;
-  margin: 5rem 0;
-}
-
-/* Video iframe sizing */
-.video-container iframe {
-  width: 960px;
-  height: 540px;
-  max-width: 100%;
-  max-height: calc(100vw * 9 / 16);
-  /* Maintain 16:9 aspect ratio */
-}
-
-/* About Container for the Cards */
-.about-container {
-  max-width: 1140px;
-  margin: auto;
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem clamp(2rem, 7vw, 6rem);
 }
 
-.icons-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 2rem;
-  margin: 2rem 0;
-}
-
-.icon-item {
-  text-align: center;
-}
-
-.icon-item p {
-  margin-top: 0.5rem;
-  color: var(--text-secondary);
-  font-size: 1rem;
-}
-
-.icon-item a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.icon-item:hover p {
-  color: var(--text-primary);
-}
-
-.icon-item:hover svg {
-  transform: scale(1.1);
-  transition: transform 0.3s ease;
-}
-
-.tech-icon {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: var(--text-primary);
-  transition: transform 0.3s ease, color 0.3s ease;
-}
-
-.tech-icon p {
-  margin-top: 0.5rem;
-  font-size: 1rem;
-  transition: color 0.3s ease;
-}
-
-.tech-icon:hover {
-  transform: scale(1.1);
-  color: var(--accent-color);
-}
-
-.tech-icon:hover p {
-  color: var(--accent-color);
-}
-
-.description-box {
-  position: absolute;
-  bottom: -80px;
-  background-color: var(--surface-bg);
-  color: var(--accent-color);
-  padding: 0.5rem;
-  border-radius: 8px;
-  width: 120px;
-  text-align: center;
-  font-size: 0.8rem;
-  z-index: 10;
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.tech-icon:hover .description-box {
-  opacity: 1;
-  /* Make visible when hovered */
-}
-
-
-/* Tech icons container */
-.tech-icons-container {
-  display: flex;
-  max-width: 900px;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  margin: 2.5rem auto 0;
-}
-
-.video-container {
-  display: block;
-  text-align: center;
-  margin-top: 10rem;
-}
-
-.video-container h2 {
-  color: var(--text-secondary);
-  font-size: 1.6rem;
-  margin-bottom: .8rem;
-}
-
-/* Figma UI Design Section */
-.figma-container {
-  display: block;
-  text-align: center;
-  margin-top: 5rem;
-}
-
-.figma-container h2 {
-  color: var(--text-secondary);
-  font-size: 1.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.figma-container h3 {
-  color: var(--text-secondary);
+.about-subheading {
   font-size: 1.2rem;
-  margin-bottom: 2rem;
-  font-weight: normal;
+  font-weight: 600;
 }
 
-.figma-image {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 1rem;
+.about-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-.rounded-image {
-  width: 100%;
-  border-radius: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
+.about-grid .section-intro + .about-subheading {
+  margin-top: 2.25rem;
 }
 
-.rounded-image:hover {
-  transform: scale(1.02);
+.about-skills li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
 }
 
-@media (max-width: 768px) {
-  .video-container iframe {
-    width: 100%;
-    height: auto;
-  }
-
-  .tech-icons-container {
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  .heading p {
-    font-size: 1.1rem;
-  }
-
-  .social-media-title h2 {
-    font-size: 1.5rem;
-  }
+#certifications {
+  scroll-margin-top: 5rem;
 }
 
-@media (max-width: 480px) {
-  .about {
-    padding: 4rem 1.25rem;
-  }
+.cert-list {
+  margin-top: 1rem;
+}
 
-  .heading h1 {
-    font-size: 1.8rem;
-  }
+.cert-list li {
+  padding: 1rem 0;
+  border-top: 1px solid var(--border-color);
+}
 
-  .heading p {
-    font-size: 1rem;
-  }
+.cert-list a {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
 
-  .social-media-title h2 {
-    font-size: 1.2rem;
-  }
+.cert-list p {
+  margin-top: 0.15rem;
+  color: var(--text-secondary);
+}
 
-  .tech-icons-container {
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .tech-icon p {
-    font-size: 0.9rem;
-  }
-
-  .video-container iframe {
-    width: 100%;
-    height: auto;
+@media (max-width: 740px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -16,4 +16,5 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - `src/components/LiveDemo/`: the Agent Camp section. It embeds
   `https://agent-camp.vercel.app/?embed` on wide screens and shows
   `src/assets/agent-camp.jpg` on phones. The demo itself lives in `~/agent-office`.
-- Colours and theme variables: `src/index.css` (dark by default, `body.light` for light).
+- `src/components/data/`: text content (projects, experience, certificates, contact links).
+- Colours, theme variables and buttons: `src/index.css` (dark by default, `body.light` for light).

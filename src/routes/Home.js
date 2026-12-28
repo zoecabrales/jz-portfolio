@@ -4,34 +4,31 @@ import HeroImg from "../components/Home/HeroImg";
 import LiveDemo from "../components/LiveDemo/LiveDemo";
 import Footer from "../components/Footer/Footer";
 import AboutContent from "../components/About/AboutContent";
-import CertCard from "../components/Cards/CertCard/CertCard";
-import Exp from "../components/data/Exp";
+import Experience from "../components/Experience/Experience";
 import Form from "../components/Form/Form";
 import WorkCardData from "../components/data/WorkCardData";
 import WorkCard from "../components/Cards/WorkCard/WorkCard";
 import "../components/common/SectionHeadingStyles.css";
 
-// The section ids are used by the Navbar links and the redirects in App.js.
+// The section ids (projects, experience, about, certifications, contact) are
+// used by the Navbar links and the redirects in App.js.
 // Mobile projects (MobileCardData) are hidden for now.
 const Home = () => {
   return (
-    <div>
+    <>
       <Navbar />
       <main>
         <HeroImg />
         <div id="projects">
-          <section className="work-container" aria-labelledby="projects-title">
-            <div className="section-container">
-              <h2
-                id="projects-title"
-                className="section-heading project-heading"
-              >
+          <section className="page-section" aria-labelledby="projects-title">
+            <div className="page-wrap">
+              <h2 id="projects-title" className="section-heading">
                 Projects
               </h2>
-              <p className="projects-intro">
+              <p className="section-intro">
                 A selection of web apps I’ve built and shipped.
               </p>
-              <div className="project-container">
+              <div className="project-list">
                 {WorkCardData.map((item) => (
                   <WorkCard key={item.title} {...item} />
                 ))}
@@ -40,19 +37,12 @@ const Home = () => {
           </section>
           <LiveDemo />
         </div>
-        <section id="experience">
-          <Exp />
-        </section>
-        <section id="about">
-          <AboutContent />
-          <CertCard />
-        </section>
-        <section id="contact">
-          <Form />
-        </section>
+        <Experience />
+        <AboutContent />
+        <Form />
       </main>
       <Footer />
-    </div>
+    </>
   );
 };
 
