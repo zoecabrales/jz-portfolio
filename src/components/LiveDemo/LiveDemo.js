@@ -11,12 +11,22 @@ const LiveDemo = () => {
   const [wide, setWide] = useState(() => window.matchMedia(WIDE_SCREEN).matches);
   const [near, setNear] = useState(false);
   const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia(WIDE_SCREEN);
     const update = () => setWide(query.matches);
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
+  }, []);
+
+  // The camp sends this once it has drawn. Until then the frame is only sky.
+  useEffect(() => {
+    const onMessage = ({ origin, data }) => {
+      if (origin === DEMO_URL && data === "agent-camp:ready") setReady(true);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   // The 3D scene is heavy, so it only loads once the visitor gets close to it.
@@ -52,29 +62,28 @@ const LiveDemo = () => {
           className="live-demo-frame"
           onMouseLeave={() => setActive(false)}
         >
-          {wide && near ? (
-            <>
-              <iframe
-                src={`${DEMO_URL}/?embed`}
-                title="Agent Camp live demo"
-                className={active ? "" : "is-locked"}
-              />
-              {/* Until clicked, scrolling moves the page and not the camera. */}
-              {!active && (
-                <button
-                  type="button"
-                  className="live-demo-unlock"
-                  onClick={() => setActive(true)}
-                >
-                  <span>Click to explore</span>
-                </button>
-              )}
-            </>
-          ) : (
+          {wide && near && (
+            <iframe
+              src={`${DEMO_URL}/?embed`}
+              title="Agent Camp live demo"
+              className={active ? "" : "is-locked"}
+            />
+          )}
+          {!(wide && ready) && (
             <img
               src={preview}
               alt="3D forest campsite with animals working, resting and waiting"
             />
+          )}
+          {/* Until clicked, scrolling moves the page and not the camera. */}
+          {wide && ready && !active && (
+            <button
+              type="button"
+              className="live-demo-unlock"
+              onClick={() => setActive(true)}
+            >
+              <span>Click to explore</span>
+            </button>
           )}
         </div>
 
