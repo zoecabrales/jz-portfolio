@@ -20,7 +20,6 @@ const Home = () => {
     <div>
       <Navbar />
       <HeroImg />
-      <LiveDemo />
       <section
         className="work-container"
         aria-labelledby="selected-projects-title"
@@ -45,10 +44,11 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <About />
+      <LiveDemo />
       <Exp />
-      <YouTubeSection />
+      <About />
       <FigmaSection />
+      <YouTubeSection />
       <Footer />
     </div>
   );

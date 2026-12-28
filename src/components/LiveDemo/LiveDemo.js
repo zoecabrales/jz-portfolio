@@ -42,15 +42,10 @@ const LiveDemo = () => {
           Agent Camp
         </h2>
         <p className="live-demo-intro">
-          AI is changing how we build software, and we can’t just watch it
-          happen. We have to adapt, and put AI to work as our assistant and
-          tool, while we still set the direction and check the results.
-        </p>
-        <p className="live-demo-intro">
-          Agent Camp is how I keep an eye on that teamwork. I built it to show
-          my Claude Code sessions as animals at a campsite: busy at the
-          workbench, waiting for me by the cabin, or taking a break. The animals
-          below are samples.
+          AI is changing how we build software, so I put it to work as my
+          assistant while I set the direction and check the results. Agent Camp
+          shows my Claude Code sessions as animals at a campsite: working,
+          waiting for me, or taking a break. (Sample animals shown.)
         </p>
 
         <div
