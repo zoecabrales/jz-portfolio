@@ -1,0 +1,18 @@
+# JZ DevHub portfolio (zoe-portfolio)
+
+The live portfolio, https://jz-portfolio-ebon.vercel.app (Create React App, react-router).
+The GitHub repo is `zoecabrales/jz-portfolio`.
+
+## Publishing
+
+- Vercel deploys every push to `main`, so a push is a release. Ask before pushing.
+- Check with `npx react-scripts build` before committing.
+
+## Code map
+
+- `src/routes/Home.js`: home page section order.
+- `src/components/data/WorkCardData.js`: project cards (`MobileCardData.js` is hidden for now).
+- `src/components/LiveDemo/`: the Agent Camp section. It embeds
+  `https://agent-camp.vercel.app/?embed` on wide screens and shows
+  `src/assets/agent-camp.jpg` on phones. The demo itself lives in `~/agent-office`.
+- Colours and theme variables: `src/index.css` (dark by default, `body.light` for light).
