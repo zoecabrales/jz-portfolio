@@ -155,7 +155,7 @@ const RangeChart = () => {
 
   const handle = (part, index, label, least, most) => (
     <div
-      className="range-handle"
+      className={`range-handle is-${part}`}
       style={{ left: miniX(index) }}
       role="slider"
       tabIndex={0}

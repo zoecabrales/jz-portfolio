@@ -361,24 +361,47 @@
   cursor: grabbing;
 }
 
-/* A thin bar to see, with a wide area to grab. */
+/* A thin bar to see, with a wide area to grab. The area is outside the window,
+   so the two handles never cover each other, however short the range is. */
 .range-handle {
   position: absolute;
   top: 0;
-  width: 28px;
+  width: 26px;
   height: 100%;
   border-radius: 6px;
   cursor: ew-resize;
   touch-action: none;
-  transform: translateX(-50%);
+}
+
+.range-handle.is-start {
+  transform: translateX(-23px);
+}
+
+.range-handle.is-end {
+  transform: translateX(-3px);
 }
 
 .range-handle::after {
   position: absolute;
-  inset: 0 10px;
+  inset: 0 0 0 auto;
+  width: 8px;
   border-radius: 4px;
   background: var(--accent-color);
   content: "";
+}
+
+.range-handle.is-end::after {
+  inset: 0 auto 0 0;
+}
+
+/* The outline goes around the bar, not the invisible area. */
+body.studio .range-handle:focus-visible {
+  outline: 0;
+}
+
+.range-handle:focus-visible::after {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 @media (max-width: 520px) {
