@@ -1,0 +1,171 @@
+/* Black on white; the serif and the pictures do the work. */
+body.studio.look-editorial {
+  --accent-color: #111;
+  --accent-text: #111;
+  --accent-foreground: #fff;
+  --page-bg: #fff;
+  --text-primary: #111;
+  --text-secondary: #636363;
+  --border-color: #d9d9d9;
+}
+
+body.studio.look-editorial.dark {
+  --accent-color: #f2f2f2;
+  --accent-text: #f2f2f2;
+  --accent-foreground: #111;
+  --page-bg: #0e0e0e;
+  --text-primary: #f2f2f2;
+  --text-secondary: #a3a3a3;
+  --border-color: #333;
+}
+
+.look-editorial .studio-header {
+  position: static;
+  border: 0;
+}
+
+.look-editorial :is(h1, h2, h3, .lead, .next-project span:last-child) {
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.look-editorial .btn {
+  border-radius: 0;
+}
+
+.look-editorial :is(.cover, .gallery img) {
+  border: 0;
+  border-radius: 0;
+}
+
+.look-editorial .case-header h1 {
+  max-width: none;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.look-editorial article .studio-section h2 {
+  font-size: 1.9rem;
+}
+
+.look-editorial .decisions h3 {
+  font-size: 1.5rem;
+}
+
+.look-editorial .lead {
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
+
+.ed-intro {
+  padding-block: clamp(3rem, 9vw, 7.5rem) clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.studio .ed-intro h1 {
+  max-width: 23ch;
+  font-size: clamp(2.3rem, 6.2vw, 5rem);
+  line-height: 1.04;
+}
+
+.ed-intro p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 2.25rem;
+  font-size: 1.1rem;
+}
+
+.ed-project {
+  display: grid;
+  gap: 1rem 2.5rem;
+  padding-bottom: clamp(4.5rem, 11vw, 9rem);
+}
+
+.studio .ed-project h2 {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.ed-project h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.ed-project p {
+  max-width: 42ch;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.ed-section {
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.studio .ed-section h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.ed-jobs {
+  list-style: none;
+}
+
+.ed-jobs li {
+  display: grid;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.studio .ed-jobs h3 {
+  font-size: 1.5rem;
+}
+
+.ed-columns {
+  display: grid;
+  gap: 1.5rem 3rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+
+.ed-email {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2rem, 7vw, 5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.ed-email:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 800px) {
+  .ed-project {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+    row-gap: 1.75rem;
+  }
+
+  .ed-project > a {
+    grid-column: 1 / -1;
+  }
+
+  .ed-jobs li {
+    grid-template-columns: 1.4fr 1.4fr 1fr;
+    align-items: baseline;
+  }
+
+  .ed-jobs li p:last-child {
+    text-align: right;
+  }
+
+  .ed-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}

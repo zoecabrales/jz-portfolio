@@ -13,6 +13,9 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - `src/App.js`: the routes, and redirects from old addresses (`/?theme=dive` goes to the playground).
 - Main site: `src/routes/Home.js` and `src/routes/CaseStudy.js` (`/projects/<slug>`), with
   `src/components/Studio/` for the header, footer and styles (all under `body.studio`).
+- `src/components/Looks/` and `src/context/LookContext.js`: three other designs being compared
+  (`?look=editorial`, `workspace`, `components`; `product` is the live one) and the switcher bar.
+  Keep one and remove the switcher before merging into `main`.
 - `src/components/data/caseStudies.js`: the projects on the home page and their case studies.
 - Playground (`/playground`): `src/routes/Playground.js`, the same portfolio as illustrated
   scrolling themes, downloaded only when opened. Everything below down to `LiveDemo` belongs to it.

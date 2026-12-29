@@ -28,7 +28,7 @@ const THEMES = [
 ];
 
 // The section ids are used by StudioLayout and the redirects in App.js.
-const Home = () => (
+const Home = ({ children }) => (
   <StudioLayout title="Jireh Zoe Cabrales | Frontend Developer">
     <section className="studio-wrap intro">
       <div>
@@ -107,6 +107,8 @@ const Home = () => (
         ))}
       </ul>
     </section>
+
+    {children}
 
     <section id="experience" className="studio-wrap studio-section split">
       <h2>Experience</h2>
