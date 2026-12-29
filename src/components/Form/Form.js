@@ -1,22 +1,7 @@
 import "./FormStyles.css";
 import React from "react";
-import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { useWorld } from "../../context/WorldContext";
-import { EMAIL, RESUME_URL } from "../data/links";
-
-const SOCIAL_LINKS = [
-  {
-    href: "https://www.linkedin.com/in/jireh-zoe-cabrales-74ba5164/",
-    label: "LinkedIn",
-    Icon: FaLinkedin,
-  },
-  { href: "https://github.com/zoecabrales", label: "GitHub", Icon: FaGithub },
-  {
-    href: "https://www.youtube.com/@jirehzoecabrales5060",
-    label: "YouTube",
-    Icon: FaYoutube,
-  },
-];
+import { EMAIL, PHONE, RESUME_URL, SOCIAL_LINKS } from "../data/links";
 
 const Form = () => {
   const { world } = useWorld();
@@ -47,8 +32,8 @@ const Form = () => {
               </a>
             </li>
             <li>
-              <a href="tel:+639453816177" className="text-link">
-                +63 945-381-6177
+              <a href={PHONE.href} className="text-link">
+                {PHONE.label}
               </a>
             </li>
             <li>Lapu-Lapu City, Cebu, Philippines</li>

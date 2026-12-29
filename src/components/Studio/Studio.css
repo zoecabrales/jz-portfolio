@@ -1,0 +1,474 @@
+/* The main site: plain surfaces, one accent, screenshots carry the colour. */
+body.studio {
+  --accent-color: #17644b;
+  --accent-text: #17644b;
+  --accent-foreground: #fff;
+  --page-bg: #fff;
+  --surface-muted: #f1f3f2;
+  --text-primary: #15191a;
+  --text-secondary: #566062;
+  --border-color: #dde2e0;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+}
+
+body.studio.dark {
+  --accent-color: #7fd3b0;
+  --accent-text: #7fd3b0;
+  --accent-foreground: #0d1a15;
+  --page-bg: #121516;
+  --surface-muted: #1c2122;
+  --text-primary: #eef1f0;
+  --text-secondary: #a3adab;
+  --border-color: #2d3435;
+}
+
+.studio :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.studio h1 {
+  max-width: 19ch;
+  font-size: clamp(2.2rem, 5.2vw, 3.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.studio h2 {
+  font-size: 1.5rem;
+}
+
+.studio h3 {
+  font-size: 1.15rem;
+}
+
+.studio .lead {
+  max-width: 58ch;
+  font-size: 1.2rem;
+  text-wrap: pretty;
+}
+
+.studio .muted {
+  color: var(--text-secondary);
+}
+
+.studio .text-link {
+  text-decoration-color: var(--accent-text);
+}
+
+.studio-wrap {
+  max-width: calc(1120px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.studio-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+article .studio-section {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* The heading on the left, its content on the right. */
+.split {
+  display: grid;
+  gap: 1.75rem 3rem;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.studio .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+
+/* Header and footer */
+.studio-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--page-bg);
+}
+
+.studio-header .studio-wrap {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.studio-brand {
+  margin-right: auto;
+  font-weight: 600;
+}
+
+.studio-header ul {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.studio-header nav a {
+  display: block;
+  padding-block: 0.6rem;
+  color: var(--text-secondary);
+}
+
+.studio-header nav a:hover {
+  color: var(--text-primary);
+}
+
+.studio-header .header-button {
+  margin-right: -0.75rem;
+}
+
+.studio :is(section[id], #certifications) {
+  scroll-margin-top: 64px;
+}
+
+.studio-footer {
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.studio-footer .studio-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.75rem;
+}
+
+.studio-footer p {
+  margin-right: auto;
+}
+
+/* Intro */
+.intro {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 8vw, 6.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.intro .lead {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.intro-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+
+.intro-card img {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: 1.75rem;
+}
+
+.project {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem 3rem;
+}
+
+.project h3 {
+  font-size: 1.75rem;
+}
+
+.project h3 a:hover {
+  color: var(--accent-text);
+}
+
+.project-text > p {
+  max-width: 52ch;
+  margin-top: 0.6rem;
+}
+
+.highlights {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent-color);
+  color: var(--text-secondary);
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.cover img,
+.gallery img,
+.themes img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cover.has-phone {
+  padding-right: 9%;
+  background: #0b0c0d;
+}
+
+.cover .cover-phone {
+  position: absolute;
+  right: 4%;
+  bottom: 7%;
+  width: 19%;
+  border: 1px solid #3a4042;
+  border-radius: 8% / 4%;
+}
+
+/* Experience */
+.jobs {
+  list-style: none;
+}
+
+.jobs li {
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.jobs li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.jobs h3 {
+  margin-bottom: 0.25rem;
+}
+
+.job-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+/* About */
+.skills {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-block: 2.25rem;
+}
+
+.skills dt,
+.facts dt {
+  color: var(--text-secondary);
+}
+
+.certs {
+  margin-top: 0.75rem;
+}
+
+.certs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.6rem;
+}
+
+/* Playground */
+.split > div > h2 + p {
+  max-width: 34ch;
+  margin-top: 0.75rem;
+}
+
+.themes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.themes img {
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+}
+
+/* Contact */
+.contact-email {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--accent-text);
+  font-size: clamp(1.4rem, 4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* Case study */
+.case-header {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+}
+
+.case-header h1 {
+  margin-block: 1.25rem 1rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-top: 1.75rem;
+}
+
+.built {
+  display: grid;
+  max-width: 62ch;
+  gap: 0.75rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.built li::marker {
+  color: var(--accent-text);
+}
+
+.decisions {
+  display: grid;
+  max-width: 62ch;
+  gap: 2rem;
+}
+
+.decisions p {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+}
+
+.gallery {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.gallery img {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.gallery figcaption {
+  margin-top: 0.6rem;
+}
+
+.next-project {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.next-project span:last-child {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.next-project:hover span:last-child {
+  color: var(--accent-text);
+}
+
+@media (max-width: 640px) {
+  .studio-header .studio-wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0;
+    padding-block: 0.25rem;
+  }
+
+  .studio-header nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .studio-header ul {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .studio :is(section[id], #certifications) {
+    scroll-margin-top: 96px;
+  }
+}
+
+@media (min-width: 641px) {
+  .skills,
+  .themes,
+  .facts,
+  .gallery:not(:has(figure:only-child)) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jobs li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .job-dates {
+    flex-direction: column;
+    text-align: right;
+  }
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1fr 2.4fr;
+  }
+
+  .intro {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .intro-card {
+    display: block;
+  }
+
+  .intro-card img {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 0.9rem;
+  }
+
+  .project {
+    grid-template-columns: 1.7fr 1fr;
+  }
+
+  .facts {
+    grid-template-columns: 1.1fr 0.7fr 0.6fr 1.6fr;
+  }
+}

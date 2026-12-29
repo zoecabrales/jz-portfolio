@@ -6,16 +6,20 @@ export default function ScrollToSection() {
   const location = useLocation();
   const navigationType = useNavigationType();
   const isFirstRender = useRef(true);
+  const lastPath = useRef(location.pathname);
 
   useEffect(() => {
     const isFirst = isFirstRender.current;
     isFirstRender.current = false;
+    const isNewPage = lastPath.current !== location.pathname;
+    lastPath.current = location.pathname;
 
     // The browser restores the position itself on back, forward and reload.
     if (navigationType === "POP" && !(isFirst && location.hash)) return;
 
     const jump =
       isFirst ||
+      isNewPage ||
       location.state?.redirected ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const behavior = jump ? "instant" : "smooth";

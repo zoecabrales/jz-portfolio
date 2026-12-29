@@ -84,6 +84,9 @@ export const WorldProvider = ({ firstWorld, children }) => {
     place.current = null;
   }, [world]);
 
+  // The rest of the site has no scenery.
+  useLayoutEffect(() => () => document.body.classList.remove(...WORLD_IDS), []);
+
   const switchWorld = useCallback(async () => {
     let next;
     try {

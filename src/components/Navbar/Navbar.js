@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./NavbarStyles.css";
-import { FaBars, FaTimes } from "react-icons/fa";
+import { FaArrowLeft, FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ThemeToggleButton from "../Button/ThemeButton";
 import WorldButton from "../Button/WorldButton";
@@ -40,13 +40,8 @@ const Navbar = () => {
       } ${world.sections[activeSection] ?? ""}`}
     >
       <div className="header-inner">
-        <Link
-          to="/"
-          className="header-brand"
-          aria-label="JZ DevHub home"
-          onClick={close}
-        >
-          JZ DevHub
+        <Link to="/" className="header-brand">
+          <FaArrowLeft size={14} aria-hidden="true" /> Portfolio
         </Link>
         <nav aria-label="Sections">
           <ul
@@ -56,7 +51,7 @@ const Navbar = () => {
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
                 <Link
-                  to={`/#${id}`}
+                  to={`#${id}`}
                   onClick={close}
                   aria-current={currentLink === id ? "location" : undefined}
                 >

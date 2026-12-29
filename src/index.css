@@ -103,6 +103,23 @@ body.dark {
   color: var(--accent-text);
 }
 
+.header-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.header-button:hover {
+  color: var(--accent-text);
+}
+
 .text-link {
   text-decoration: underline;
   text-decoration-color: var(--border-color);

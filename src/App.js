@@ -1,7 +1,8 @@
-import React from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import Home from "./routes/Home";
+import CaseStudy from "./routes/CaseStudy";
 
 import "./index.css";
 
@@ -14,10 +15,34 @@ const OLD_PAGES = {
   "/contact": "#contact",
 };
 
+// Its scenery is only downloaded by visitors who open it.
+const Playground = lazy(() => import("./routes/Playground"));
+
+// The themes used to be the home page, so /?theme=dive links go to them.
+const HomeOrTheme = () => {
+  const [params] = useSearchParams();
+  const theme = params.get("theme");
+
+  return theme === "camp" || theme === "dive" ? (
+    <Navigate to={`/playground?theme=${theme}`} replace />
+  ) : (
+    <Home />
+  );
+};
+
 const App = () => {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<HomeOrTheme />} />
+      <Route path="/projects/:slug" element={<CaseStudy />} />
+      <Route
+        path="/playground"
+        element={
+          <Suspense fallback={null}>
+            <Playground />
+          </Suspense>
+        }
+      />
       {Object.entries(OLD_PAGES).map(([path, hash]) => (
         <Route
           key={path}

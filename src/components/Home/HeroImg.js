@@ -30,10 +30,10 @@ const HeroImg = () => {
             Native, Firebase and ServiceNow.
           </p>
           <div className="hero-actions">
-            <Link to="/#projects" className="btn">
+            <Link to="#projects" className="btn">
               View projects
             </Link>
-            <Link to="/#contact" className="btn btn-outline">
+            <Link to="#contact" className="btn btn-outline">
               Contact me
             </Link>
             <a
