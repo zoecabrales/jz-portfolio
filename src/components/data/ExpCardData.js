@@ -3,7 +3,8 @@ const ExpCardData = [
     company: "MyUse",
     project: "Fashion & Travel App",
     role: "React Native Developer",
-    contract: "Part-time",
+    contract: "Part-time (ended)",
+    dates: "2025 – 2026",
     duties: [
       "Digital Closet Management System",
       "Meteor API Integration",
