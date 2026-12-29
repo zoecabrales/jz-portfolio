@@ -8,9 +8,6 @@ import campWide from "../../assets/AC1.jpg";
 import campWorkshop from "../../assets/AC3.jpg";
 import campSkate from "../../assets/AC4.jpg";
 
-// These screenshots have dark rounded corners at the bottom; this cuts them off.
-const NO_CORNERS = { aspectRatio: "1800 / 866" };
-
 /**
  * The projects on the home page, in order, each with its page at
  * /projects/<slug>. Every claim here comes from the project's own code or
@@ -101,10 +98,9 @@ const caseStudies = [
     source: null,
     cover: {
       src: caishenOverview,
-      width: 1800,
-      height: 896,
-      style: NO_CORNERS,
-      alt: "Caishen overview with income, amounts to pay and an income and spending chart",
+      width: 2000,
+      height: 1189,
+      alt: "Caishen overview with sample bills: income, amounts to pay, what is left over, and charts of spending by month and category",
     },
     problem:
       "Couples who split bills need to see what is due and who has paid. Most don’t need to see each other’s whole budget. Caishen keeps each person’s money private and lets them share only the parts they choose.",
@@ -133,11 +129,10 @@ const caseStudies = [
     gallery: [
       {
         src: caishenSettings,
-        width: 1800,
-        height: 896,
-        style: NO_CORNERS,
-        alt: "Caishen settings: connections, what you share, dark mode, currency and guide",
-        caption: "Settings put sharing first, next to who you are connected to",
+        width: 2000,
+        height: 1189,
+        alt: "Caishen settings: account, sign-in, connections, what you share, dark mode and currency",
+        caption: "Who you are connected to and what you share sit side by side",
       },
     ],
   },

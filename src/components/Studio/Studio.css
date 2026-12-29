@@ -225,8 +225,6 @@ article .studio-section {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: cover;
-  object-position: top;
 }
 
 .cover.has-phone {
