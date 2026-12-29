@@ -4,7 +4,7 @@ const ExpCardData = [
     project: "Fashion & Travel App",
     role: "React Native Developer",
     contract: "Part-time (ended)",
-    dates: "2025 – 2026",
+    dates: "Apr 2025 – Sep 2025",
     duties: [
       "Digital Closet Management System",
       "Meteor API Integration",
@@ -37,7 +37,7 @@ const ExpCardData = [
     project: "PollenLov",
     role: "React Native Developer",
     contract: "Part-time (ended)",
-    dates: "Dec 2023",
+    dates: "Dec 2023 – Apr 2024",
     duties: [
       "React Native Expo",
       "Expo router",
