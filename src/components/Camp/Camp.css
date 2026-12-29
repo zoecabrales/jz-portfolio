@@ -322,30 +322,9 @@ body.dark .clouds {
   background: var(--golden);
 }
 
-.golden-hour .trail {
-  -webkit-mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
-  mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
-}
-
 body.light .golden-hour .trail {
   --trail: #c4935a;
   --trail-stop: #fff3d9;
-}
-
-.golden-hour .experience-item {
-  /* The trail runs down the left. */
-  padding: 2.25rem 0 2.25rem 150px;
-  border-top: 0;
-}
-
-.golden-hour .experience-item:last-child {
-  padding-bottom: 0;
-}
-
-@media (max-width: 740px) {
-  .golden-hour .experience-item {
-    padding-left: 2.25rem;
-  }
 }
 
 /* A wooden signpost: the company on the board, the role beside the post. */

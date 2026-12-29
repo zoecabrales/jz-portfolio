@@ -120,3 +120,48 @@ export const coral = (x, y, size, angle = -Math.PI / 2, depth = 4) => {
     coral(ex, ey, size * 0.72, angle + 0.4, depth - 1)
   );
 };
+
+/** The reef, in three layers. Each has rock and coral growing on it. */
+const reefLayer = (name, base, seed, step, [min, max]) => {
+  const top = (x) =>
+    base +
+    16 * Math.sin(x / 170 + seed) +
+    9 * Math.sin(x / 61 + seed * 2) +
+    4 * Math.sin(x / 23);
+  let rock = `M0 ${HEIGHT}`;
+  for (let x = 0; x <= WIDTH; x += 14) rock += `L${x} ${n(top(x))}`;
+  rock += `L${WIDTH} ${HEIGHT}Z`;
+
+  const next = random(seed);
+  const growths = [];
+  for (let x = 10; x < WIDTH; x += step * (0.65 + next() * 0.7)) {
+    growths.push({
+      x: Math.round(x),
+      y: Math.round(top(x) + 7),
+      size: Math.round(min + next() * (max - min)),
+      kind: Math.floor(next() * 4),
+      tone: Math.floor(next() * 4),
+    });
+  }
+  return { name, rock, growths };
+};
+export const REEF = [
+  reefLayer("back", 150, 5, 74, [46, 92]),
+  reefLayer("middle", 214, 17, 82, [40, 78]),
+  reefLayer("front", 284, 41, 92, [38, 84]),
+];
+
+/** A shoal of small fish facing left, as one path. */
+export const SHOAL = (() => {
+  const next = random(77);
+  let d = "";
+  for (let i = 0; i < 34; i++) {
+    const angle = next() * Math.PI * 2;
+    const reach = Math.sqrt(next());
+    const x = CENTER + Math.cos(angle) * reach * 170;
+    const y = 72 + Math.sin(angle) * reach * 44;
+    const s = 7 + next() * 4;
+    d += `M${n(x - s)} ${n(y)}Q${n(x)} ${n(y - s * 0.62)} ${n(x + s)} ${n(y)}L${n(x + s * 1.6)} ${n(y - s * 0.45)}V${n(y + s * 0.45)}L${n(x + s)} ${n(y)}Q${n(x)} ${n(y + s * 0.62)} ${n(x - s)} ${n(y)}Z`;
+  }
+  return d;
+})();

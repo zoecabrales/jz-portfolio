@@ -20,6 +20,8 @@ body.dive.light {
   --lagoon: #bfe3f2;
   --drop: #5aa3bd;
   --reef: #14587b;
+  --reef-far: #17678a;
+  --reef-mid: #0f486a;
   --deep: #0b3558;
   --floor: #071d38;
   --sail: #fff6e2;
@@ -49,6 +51,8 @@ body.dive.dark {
   --lagoon: #0c2a3b;
   --drop: #0b2639;
   --reef: #0a2338;
+  --reef-far: #0e2e47;
+  --reef-mid: #0a243a;
   --deep: #081b30;
   --floor: #050f20;
   --sail: #c9d3e0;
@@ -341,16 +345,224 @@ body.light .lagoon .live-demo-frame.is-active {
   border-color: rgba(12, 43, 58, 0.35);
 }
 
-/* The reef and the deep have no scenery yet, only their depth. */
-.reef.page-section,
-.deep.page-section {
+/* Reef: the line drops past the jobs, then over the edge. */
+.reef.page-section {
+  padding-bottom: 0;
   border-top: 0;
-  padding-bottom: 200px;
-  background: linear-gradient(var(--reef) calc(100% - 200px), var(--deep));
+  background: var(--reef);
 }
 
+.reef .trail {
+  --trail: var(--rope);
+  --trail-width: 6;
+  --trail-width-narrow: 5;
+  --trail-stop: #fff;
+}
+
+.reef .trail-ahead {
+  opacity: 0.4;
+}
+
+.trail-label {
+  fill: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* A marker tag: the company on the tag, tied to the line by its hole. */
+.reef .experience-company {
+  position: relative;
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 1.1rem 0.4rem 2.2rem;
+  border-radius: 20px 8px 8px 20px;
+  background: #f4f1e4;
+  color: #0b3558;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.reef .experience-company::before {
+  position: absolute;
+  top: 50%;
+  left: 0.85rem;
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--rope);
+  border-radius: 50%;
+  background: var(--reef);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.reef-scene,
+.jellyfish-scene {
+  position: relative;
+  overflow: hidden;
+  /* Out to the edges of the window, past the section's side padding. */
+  margin: 0 -1.25rem;
+}
+
+.reef-scene {
+  height: 520px;
+}
+
+.reef-layer {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  display: block;
+  overflow: visible;
+  width: max(100%, 2880px);
+  transform: translate(-50%, calc((1 - var(--p, 1)) * var(--lag, 0px)));
+}
+
+.reef-back {
+  --lag: 90px;
+  --tone: var(--reef-far);
+}
+
+.reef-middle {
+  --lag: 45px;
+  --tone: var(--reef-mid);
+}
+
+.reef-front {
+  --tone: var(--deep);
+}
+
+.reef-rock {
+  fill: var(--tone);
+}
+
+/* Coral on the far layers is a silhouette; only the front has colour. */
+.reef-layer .growth {
+  --c: var(--tone);
+  --c-light: var(--tone);
+}
+
+.reef-front .growth-0 {
+  --c: #d9657a;
+  --c-light: #ee94a0;
+}
+
+.reef-front .growth-1 {
+  --c: #e2944a;
+  --c-light: #f4b978;
+}
+
+.reef-front .growth-2 {
+  --c: #8f74c4;
+  --c-light: #b49fdd;
+}
+
+.reef-front .growth-3 {
+  --c: #46a59a;
+  --c-light: #7cc9bd;
+}
+
+body.dark .reef-front .growth {
+  opacity: 0.72;
+}
+
+.growth-lines {
+  fill: none;
+  stroke: var(--c);
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.growth-body {
+  fill: var(--c);
+}
+
+.growth-detail {
+  fill: none;
+  stroke: var(--c-light);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.growth-mouth {
+  fill: var(--c-light);
+}
+
+/* A shoal crosses as you scroll. */
+.shoal {
+  fill: #cfe8ef;
+  opacity: 0.8;
+  transform: translateX(calc((0.55 - var(--p, 0.55)) * 1100px));
+}
+
+body.dark .shoal {
+  opacity: 0.45;
+}
+
+/* Deep: jellyfish light up one by one. */
 .deep.page-section {
-  background: linear-gradient(var(--deep) calc(100% - 200px), var(--floor));
+  padding-bottom: 0;
+  border-top: 0;
+  background: var(--deep);
+}
+
+.jellyfish-scene {
+  height: 520px;
+  background: linear-gradient(var(--deep), var(--floor) 92%);
+}
+
+/* Specks of glowing plankton. */
+.jellyfish-scene .stars i {
+  background: #9fe8e4;
+}
+
+.jellyfish-scene .stars {
+  opacity: calc((var(--p, 1) - 0.2) * 1.6);
+}
+
+.jellyfish-scene svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  overflow: visible;
+  width: 2880px;
+  transform: translateX(-50%);
+}
+
+.jellyfish {
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+.jellyfish-dim {
+  fill: #6f9bbd;
+  opacity: 0.16;
+}
+
+.jellyfish-dim .jellyfish-arms {
+  stroke: #6f9bbd;
+}
+
+.jellyfish-lit {
+  fill: var(--glow);
+  opacity: calc((var(--p, 1) - var(--at)) * 12);
+}
+
+.jellyfish-lit .jellyfish-arms {
+  stroke: var(--glow);
+}
+
+.jellyfish-arms {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.jellyfish-lit .jellyfish-arms {
+  opacity: 0.65;
+}
+
+.jellyfish-shine {
+  fill: #fff;
+  opacity: 0.5;
 }
 
 /* The sea floor. */
@@ -524,6 +736,15 @@ body.light .lagoon .live-demo-frame.is-active {
   }
 }
 
+@keyframes float {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
 @keyframes sway {
   from {
     transform: skewX(-1.5deg);
@@ -557,6 +778,7 @@ body.light .lagoon .live-demo-frame.is-active {
   .swell,
   .bangka,
   .sea-life,
+  .jellyfish,
   .kelp-back,
   .kelp-front,
   .lantern-glow,

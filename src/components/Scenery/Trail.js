@@ -85,8 +85,9 @@ export const alongJobs = (area) => {
  * Draws a trail through its children as the page scrolls. `measure` gets the
  * wrapper and returns the path and its stops; use one of the two above. `Gap` is
  * drawn halfway between stops, on alternate sides, with its number as `index`.
+ * `stopLabel` gives the text beside each stop where there is room for it.
  */
-const Trail = ({ measure, className, Gap, children }) => {
+const Trail = ({ measure, className, Gap, stopLabel, children }) => {
   const areaRef = useRef(null);
   const [trail, setTrail] = useState(null);
   useScrollProgress(areaRef, 0.7);
@@ -122,7 +123,7 @@ const Trail = ({ measure, className, Gap, children }) => {
                 <Gap index={index} />
               </g>
             ))}
-          {trail.stops.map(({ x, y }) => (
+          {trail.stops.map(({ x, y }, index) => (
             <g key={y} transform={`translate(${x} ${y})`}>
               <circle className="trail-mark" r="11" />
               <circle
@@ -132,6 +133,16 @@ const Trail = ({ measure, className, Gap, children }) => {
                   "--at": (y - trail.path.from) / (trail.path.to - trail.path.from),
                 }}
               />
+              {stopLabel && !trail.narrow && (
+                <text
+                  className="trail-label"
+                  x={index % 2 ? -22 : 22}
+                  y="5"
+                  textAnchor={index % 2 ? "end" : "start"}
+                >
+                  {stopLabel(index)}
+                </text>
+              )}
             </g>
           ))}
         </svg>

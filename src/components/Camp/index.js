@@ -12,6 +12,7 @@ import "./Camp.css";
  * - ExperienceEnd, AboutEnd, ContactEnd: drawn below it.
  * - ProjectGap: drawn on the trail between two projects.
  * - hasJobTrail: whether a trail runs past the jobs.
+ * - jobStopLabel: gives the text beside each job's stop, from its number.
  * - contactTitle: the heading of the contact section.
  */
 const camp = {

@@ -16,7 +16,7 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - Themes ("worlds"): `src/context/WorldContext.js` lists them, loads one at a time, and reads
   `?theme=camp` or `?theme=dive`. Each is a folder whose `index.js` gives its scenes and section
   classes: `src/components/Camp/` (a day at the camp, the default, fields explained there) and
-  `src/components/Dive/` (an island dive; Experience and About have no scenery yet).
+  `src/components/Dive/` (an island dive, going deeper with each section).
   Colours are at the top of `Camp.css` and `Dive.css`, by day (`light`) and night (`dark`).
 - `src/components/Scenery/`: shared by the worlds (the trail through projects and jobs, stars).
   `src/hooks/useScrollProgress.js` sets `--p` (0 to 1) as the page scrolls.

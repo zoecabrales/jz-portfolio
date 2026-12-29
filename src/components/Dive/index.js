@@ -1,3 +1,5 @@
+import JellyfishScene from "./JellyfishScene";
+import ReefScene from "./ReefScene";
 import SeaFloor from "./SeaFloor";
 import SeaLife from "./SeaLife";
 import SurfaceScene from "./SurfaceScene";
@@ -15,7 +17,12 @@ const dive = {
   },
   Intro: SurfaceScene,
   ProjectGap: SeaLife,
+  ExperienceEnd: ReefScene,
+  AboutEnd: JellyfishScene,
   ContactEnd: SeaFloor,
+  hasJobTrail: true,
+  // Only how deep the line has gone, nothing about the job itself.
+  jobStopLabel: (index) => `${(index + 1) * 5} m`,
   contactTitle: "Drop me a line",
 };
 

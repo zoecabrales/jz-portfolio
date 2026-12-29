@@ -83,3 +83,25 @@
     padding-left: 2.25rem;
   }
 }
+
+/* Past the jobs. */
+#experience .trail {
+  -webkit-mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
+}
+
+.trail-area .experience-item {
+  /* The trail runs down the left. */
+  padding: 2.25rem 0 2.25rem 150px;
+  border-top: 0;
+}
+
+.trail-area .experience-item:last-child {
+  padding-bottom: 0;
+}
+
+@media (max-width: 740px) {
+  .trail-area .experience-item {
+    padding-left: 2.25rem;
+  }
+}

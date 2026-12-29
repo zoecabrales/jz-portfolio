@@ -37,7 +37,13 @@ const Experience = () => {
     >
       <div className="page-wrap">
         <h2 className="section-heading">Experience</h2>
-        {world.hasJobTrail ? <Trail measure={alongJobs}>{JOBS}</Trail> : JOBS}
+        {world.hasJobTrail ? (
+          <Trail measure={alongJobs} stopLabel={world.jobStopLabel}>
+            {JOBS}
+          </Trail>
+        ) : (
+          JOBS
+        )}
       </div>
       {world.ExperienceEnd && <world.ExperienceEnd />}
     </section>
