@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Showcase from "../components/Showcase/Showcase";
 import ProjectCover from "../components/Studio/ProjectCover";
 import StudioLayout from "../components/Studio/StudioLayout";
 import CertData from "../components/data/CertData";
@@ -28,7 +29,7 @@ const THEMES = [
 ];
 
 // The section ids are used by StudioLayout and the redirects in App.js.
-const Home = ({ children }) => (
+const Home = () => (
   <StudioLayout title="Jireh Zoe Cabrales | Frontend Developer">
     <section className="studio-wrap intro">
       <div>
@@ -108,7 +109,7 @@ const Home = ({ children }) => (
       </ul>
     </section>
 
-    {children}
+    <Showcase />
 
     <section id="experience" className="studio-wrap studio-section split">
       <h2>Experience</h2>

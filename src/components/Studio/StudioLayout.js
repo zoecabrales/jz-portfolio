@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
 import ThemeButton from "../Button/ThemeButton";
 import { RESUME_URL } from "../data/links";
-import useStudioPage from "../../hooks/useStudioPage";
 import "./Studio.css";
 
 const SECTIONS = [
@@ -14,7 +13,14 @@ const SECTIONS = [
 
 /** The header, footer and colours of every page outside the playground. */
 const StudioLayout = ({ title, children }) => {
-  useStudioPage(title);
+  useLayoutEffect(() => {
+    document.body.classList.add("studio");
+    return () => document.body.classList.remove("studio");
+  }, []);
+
+  useLayoutEffect(() => {
+    document.title = title;
+  }, [title]);
 
   return (
     <>
