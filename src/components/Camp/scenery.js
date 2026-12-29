@@ -1,14 +1,11 @@
-// Draws the hills, trees and stars as SVG path strings. Everything is seeded,
+import { random } from "../Scenery/random";
+
+// Draws the hills and trees as SVG path strings. Everything is seeded,
 // so the landscape is the same on every visit.
 
 export const WIDTH = 2880;
 export const HEIGHT = 340;
 export const CENTER = WIDTH / 2;
-
-const random = (seed) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-};
 
 /** A ridge line: a base height plus waves of [height, length, offset]. */
 const ridge = (base, waves) => (x) =>
@@ -93,14 +90,3 @@ export const HILLS = [
 
 /** The line of trees behind the campfire. */
 export const TREELINE = plant(() => 214, 47, 40, [90, 168], (x) => (Math.abs(x) < 90 ? 0.35 : 0.95));
-
-/** Stars as [x%, y%, size, delay]. */
-export const makeStars = (count, seed) => {
-  const next = random(seed);
-  return Array.from({ length: count }, () => [
-    next() * 100,
-    next() * 100,
-    1 + next() * 1.6,
-    next() * 5,
-  ]);
-};

@@ -1,6 +1,6 @@
 /* The colours come from the Agent Camp scene: its sky, grass, pines, tents and
    sand paths. "Day" is the light theme and "night" the dark one. */
-body.light {
+body.camp.light {
   --sky-top: #a8d3ea;
   --sky-middle: #dbe6ea;
   --sky-low: #ffd3a1;
@@ -29,13 +29,16 @@ body.light {
   --dusk-low: #4a4583;
   --trail: #cfae74;
   --tent-door: #59351f;
+  --trail-stop: var(--meadow);
+  --trail-width: 26;
+  --trail-width-narrow: 14;
   --stars: 0;
   --hero-ink: #14283a;
   --hero-ink-soft: #2c4253;
   --hero-accent: #1c5638;
 }
 
-body.dark {
+body.camp.dark {
   --sky-top: #0b1326;
   --sky-middle: #16223f;
   --sky-low: #33456b;
@@ -63,6 +66,9 @@ body.dark {
   --dusk-low: #2b3563;
   --trail: #8a7450;
   --tent-door: #ffcf7a;
+  --trail-stop: var(--meadow);
+  --trail-width: 26;
+  --trail-width-narrow: 14;
   --stars: 1;
   --hero-ink: #f3f4f5;
   --hero-ink-soft: #c3ccd9;
@@ -70,31 +76,22 @@ body.dark {
 }
 
 /* The menu bar blends into the section behind it. */
-.header-sky {
+.header.dawn-colors {
   --page-bg: var(--sky-top);
   --text-primary: var(--hero-ink);
   --text-secondary: var(--hero-ink-soft);
 }
 
-.header-meadow {
+.header.morning {
   --page-bg: var(--meadow);
 }
 
-.header-midday {
+.header.midday {
   --page-bg: var(--noon);
 }
 
-.header-golden {
+.header.golden-hour {
   --page-bg: var(--golden);
-}
-
-.header.header-sky:not(.menu-open),
-.header.header-midday:not(.menu-open),
-.header.header-golden:not(.menu-open),
-.header.dusk:not(.menu-open),
-.header.header-meadow:not(.menu-open),
-.header.night:not(.menu-open) {
-  border-color: transparent;
 }
 
 /* About is at dusk and Contact at night in both themes. */
@@ -130,18 +127,6 @@ body.dark {
   fill: #6b4527;
 }
 
-.camp-stars {
-  position: absolute;
-  inset: 0;
-}
-
-.camp-stars i {
-  position: absolute;
-  border-radius: 50%;
-  background: #fff;
-  animation: twinkle 5s ease-in-out infinite;
-}
-
 /* Dawn: far hills move slower than near ones, and the sun comes up. */
 .dawn {
   position: absolute;
@@ -165,7 +150,7 @@ body.dark {
   opacity: calc(var(--p, 0) * 1.4);
 }
 
-.dawn .camp-stars {
+.dawn .stars {
   bottom: 40%;
   opacity: var(--stars);
 }
@@ -236,90 +221,11 @@ body.dark {
 }
 
 /* Morning: the trail between the projects. */
-.morning {
+.trail-area.morning {
   background: linear-gradient(var(--meadow) 82%, var(--noon));
 }
 
-.morning .page-section {
-  position: relative;
-  border-top: 0;
-}
-
-/* No z-index here: it would trap the project pop-ups under the menu bar. */
-.trail-area {
-  position: relative;
-}
-
-.trail {
-  position: absolute;
-  inset: 0;
-  fill: none;
-  -webkit-mask-image: linear-gradient(#000 88%, transparent);
-  mask-image: linear-gradient(#000 88%, transparent);
-}
-
-.trail path {
-  stroke: var(--trail);
-  stroke-width: 26;
-}
-
-.trail-narrow path {
-  stroke-width: 14;
-}
-
-.trail-walked,
-.trail-narrow path {
-  stroke-linecap: round;
-}
-
-.trail .trail-ahead {
-  opacity: 0.28;
-}
-
-.trail-walked {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: calc(1 - var(--p, 1));
-}
-
-.trail-mark {
-  fill: var(--meadow);
-  stroke: var(--trail);
-  stroke-width: 4;
-}
-
-.trail-mark-lit {
-  fill: #d0453a;
-  opacity: calc((var(--p, 1) - var(--at)) * 30);
-}
-
-.morning .project-card {
-  padding: 0;
-  border-top: 0;
-}
-
-.morning .project-card:not(:first-of-type) {
-  margin-top: clamp(5rem, 10vw, 8rem);
-}
-
-@media (min-width: 741px) {
-  .morning .project-card {
-    gap: clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .morning .project-card:nth-of-type(even) {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  .morning .project-card:nth-of-type(even) .project-preview {
-    order: 1;
-  }
-}
-
 @media (max-width: 740px) {
-  .morning .project-card {
-    padding-left: 2.25rem;
-  }
-
   .camp-trail-fill {
     display: none;
   }
@@ -421,9 +327,59 @@ body.dark .clouds {
   mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
 }
 
-body.light .golden-hour {
+body.light .golden-hour .trail {
   --trail: #c4935a;
-  --meadow: #fff3d9;
+  --trail-stop: #fff3d9;
+}
+
+.golden-hour .experience-item {
+  /* The trail runs down the left. */
+  padding: 2.25rem 0 2.25rem 150px;
+  border-top: 0;
+}
+
+.golden-hour .experience-item:last-child {
+  padding-bottom: 0;
+}
+
+@media (max-width: 740px) {
+  .golden-hour .experience-item {
+    padding-left: 2.25rem;
+  }
+}
+
+/* A wooden signpost: the company on the board, the role beside the post. */
+.golden-hour .experience-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+  padding-left: 2.25rem;
+}
+
+.golden-hour .experience-sign::before {
+  position: absolute;
+  top: -8px;
+  bottom: -10px;
+  left: 12px;
+  width: 9px;
+  border-radius: 3px;
+  background: #6b4527;
+  content: "";
+}
+
+.golden-hour .experience-company {
+  position: relative;
+  z-index: 1;
+  order: -1;
+  margin: 0 0 0.75rem -2.25rem;
+  padding: 0.4rem 1.9rem 0.45rem 1.1rem;
+  background: #7d512d;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+  color: #fff3dc;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .sunset,
@@ -500,7 +456,7 @@ body.light .sunset {
   fill: var(--night);
 }
 
-.tents .camp-stars {
+.tents .stars {
   bottom: 45%;
   opacity: calc((var(--p, 1) - 0.25) * 2.5);
 }
@@ -594,12 +550,6 @@ body.light .sunset {
   color: var(--text-secondary);
 }
 
-@keyframes twinkle {
-  50% {
-    opacity: 0.35;
-  }
-}
-
 @keyframes drift {
   to {
     transform: translateX(-70px);
@@ -632,7 +582,6 @@ body.light .sunset {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .camp-stars i,
   .cloud,
   .flame,
   .campfire-glow,

@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
 import useScrollProgress from "../../hooks/useScrollProgress";
 import Pines from "./Pines";
-import Stars from "./Stars";
-import { CENTER, HEIGHT, TREELINE, WIDTH, makeStars } from "./scenery";
-import "./Camp.css";
+import Stars from "../Scenery/Stars";
+import { makeStars } from "../Scenery/random";
+import { CENTER, HEIGHT, TREELINE, WIDTH } from "./scenery";
 
 const STARS = makeStars(90, 19);
 

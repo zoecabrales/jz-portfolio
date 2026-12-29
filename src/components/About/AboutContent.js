@@ -1,6 +1,6 @@
 import React from "react";
 import CertData from "../data/CertData";
-import TentsScene from "../Camp/TentsScene";
+import { useWorld } from "../../context/WorldContext";
 import "./AboutContentStyles.css";
 
 const SKILLS = [
@@ -17,8 +17,10 @@ const SKILLS = [
 ];
 
 const AboutContent = () => {
+  const { world } = useWorld();
+
   return (
-    <section id="about" className="page-section dusk">
+    <section id="about" className={`page-section ${world.sections.about ?? ""}`}>
       <div className="page-wrap about-grid">
         <div>
           <h2 className="section-heading">About</h2>
@@ -54,7 +56,7 @@ const AboutContent = () => {
           </ul>
         </div>
       </div>
-      <TentsScene />
+      {world.AboutEnd && <world.AboutEnd />}
     </section>
   );
 };

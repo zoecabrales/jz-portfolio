@@ -1,0 +1,85 @@
+/* Each world sets --trail, --trail-width, --trail-width-narrow and
+   --trail-stop (the colour inside the stops). */
+
+/* No z-index here: it would trap the project pop-ups under the menu bar. */
+.trail-area {
+  position: relative;
+}
+
+.trail-area .page-section {
+  position: relative;
+  border-top: 0;
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  -webkit-mask-image: linear-gradient(#000 88%, transparent);
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.trail-ahead,
+.trail-walked {
+  stroke: var(--trail);
+  stroke-width: var(--trail-width);
+}
+
+.trail-narrow .trail-ahead,
+.trail-narrow .trail-walked {
+  stroke-width: var(--trail-width-narrow);
+}
+
+.trail-walked,
+.trail-narrow .trail-ahead {
+  stroke-linecap: round;
+}
+
+.trail-ahead {
+  opacity: 0.28;
+}
+
+.trail-walked {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - var(--p, 1));
+}
+
+.trail-mark {
+  fill: var(--trail-stop);
+  stroke: var(--trail);
+  stroke-width: 4;
+}
+
+.trail-mark-lit {
+  fill: #d0453a;
+  opacity: calc((var(--p, 1) - var(--at)) * 30);
+}
+
+.trail-area .project-card {
+  padding: 0;
+  border-top: 0;
+}
+
+.trail-area .project-card:not(:first-of-type) {
+  margin-top: clamp(5rem, 10vw, 8rem);
+}
+
+@media (min-width: 741px) {
+  .trail-area .project-card {
+    gap: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .trail-area .project-card:nth-of-type(even) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .trail-area .project-card:nth-of-type(even) .project-preview {
+    order: 1;
+  }
+}
+
+@media (max-width: 740px) {
+  .trail-area .project-card {
+    padding-left: 2.25rem;
+  }
+}

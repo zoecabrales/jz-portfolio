@@ -1,0 +1,23 @@
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars i {
+    animation: none;
+  }
+}

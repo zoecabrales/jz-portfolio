@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import useScrollProgress from "../../hooks/useScrollProgress";
-import "./Camp.css";
+import "./Trail.css";
 
 // The trail's place in the left margin on narrow screens; its marks need 13.
 const MARGIN_X = 13;
-// Where the trail in DawnScene leaves the last hill, right of the centre.
+// Where each world's intro hands the trail over, right of the centre.
 const START = 90;
 
 /** Builds a path that always leaves and arrives heading straight down. */
@@ -54,7 +54,10 @@ export const alongProjects = (area) => {
     path.curveTo(stop.x, stop.bottom);
   });
   if (!narrow) path.curveTo(box.width / 2, box.height);
-  return { path, narrow, stops };
+  const gaps = stops
+    .slice(1)
+    .map((stop, i) => (stops[i].bottom + stop.top) / 2);
+  return { path, narrow, stops, gaps };
 };
 
 /** Down the left of the jobs, swinging from side to side past each sign. */
@@ -80,9 +83,10 @@ export const alongJobs = (area) => {
 
 /**
  * Draws a trail through its children as the page scrolls. `measure` gets the
- * wrapper and returns the path and its stops; use one of the two above.
+ * wrapper and returns the path and its stops; use one of the two above. `Gap` is
+ * drawn halfway between stops, on alternate sides, with its number as `index`.
  */
-const Trail = ({ measure, className, children }) => {
+const Trail = ({ measure, className, Gap, children }) => {
   const areaRef = useRef(null);
   const [trail, setTrail] = useState(null);
   useScrollProgress(areaRef, 0.7);
@@ -109,6 +113,15 @@ const Trail = ({ measure, className, children }) => {
         >
           <path className="trail-ahead" d={trail.path.d} />
           <path className="trail-walked" d={trail.path.d} pathLength="1" />
+          {Gap &&
+            trail.gaps?.map((y, index) => (
+              <g
+                key={y}
+                transform={`translate(${trail.width * (index % 2 ? 0.24 : 0.76)} ${y}) scale(${trail.narrow ? 0.6 : 1})`}
+              >
+                <Gap index={index} />
+              </g>
+            ))}
           {trail.stops.map(({ x, y }) => (
             <g key={y} transform={`translate(${x} ${y})`}>
               <circle className="trail-mark" r="11" />

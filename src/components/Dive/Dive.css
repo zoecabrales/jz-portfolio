@@ -1,0 +1,566 @@
+/* From the surface down. "Day" is the light theme and "night" the dark one. */
+body.dive.light {
+  --sky-top: #74c4e4;
+  --sky-low: #e4f5ec;
+  --sun: #fffbe0;
+  --sun-glow: rgba(255, 250, 215, 0.85);
+  --cloud: rgba(255, 255, 255, 0.8);
+  --island-far: #8fc3c0;
+  --island-near: #4f9d7c;
+  --palm: #2f7a5c;
+  --palm-trunk: #7a5a3c;
+  --sea-far: #3fb0bf;
+  --sea-mid: #5cc3c8;
+  --sea-near: #86d6d2;
+  --shallows: #c4efe7;
+  --foam: rgba(255, 255, 255, 0.75);
+  --rays: rgba(255, 255, 255, 0.5);
+  --rope: #e0793a;
+  /* Exactly the sky of the live camp, so its frame disappears. */
+  --lagoon: #bfe3f2;
+  --drop: #5aa3bd;
+  --reef: #14587b;
+  --deep: #0b3558;
+  --floor: #071d38;
+  --sail: #fff6e2;
+  --stars: 0;
+  --hero-ink: #0c2b3a;
+  --hero-ink-soft: #1d4252;
+  --hero-accent: #0a5568;
+}
+
+body.dive.dark {
+  --sky-top: #081226;
+  --sky-low: #27426a;
+  --sun: #e9edf5;
+  --sun-glow: rgba(190, 208, 245, 0.28);
+  --cloud: rgba(140, 165, 205, 0.16);
+  --island-far: #1c3353;
+  --island-near: #142a3f;
+  --palm: #10242f;
+  --palm-trunk: #1d2c36;
+  --sea-far: #17395a;
+  --sea-mid: #164054;
+  --sea-near: #13404e;
+  --shallows: #0e3341;
+  --foam: rgba(190, 225, 240, 0.28);
+  --rays: rgba(170, 215, 245, 0.1);
+  --rope: #c9733f;
+  --lagoon: #0c2a3b;
+  --drop: #0b2639;
+  --reef: #0a2338;
+  --deep: #081b30;
+  --floor: #050f20;
+  --sail: #c9d3e0;
+  --stars: 1;
+  --hero-ink: #f3f4f5;
+  --hero-ink-soft: #c3d2dd;
+  --hero-accent: #f6c453;
+}
+
+/* The menu bar blends into the section behind it. */
+.header.surface-colors {
+  --page-bg: var(--sky-top);
+  --text-primary: var(--hero-ink);
+  --text-secondary: var(--hero-ink-soft);
+}
+
+.header.shallows {
+  --page-bg: var(--shallows);
+}
+
+.header.lagoon {
+  --page-bg: var(--lagoon);
+}
+
+/* From the reef down there is little daylight in either theme. */
+.reef,
+.deep,
+.sea-bed {
+  --page-bg: var(--reef);
+  --surface-bg: rgba(255, 255, 255, 0.07);
+  --text-primary: #f1f7f9;
+  --text-secondary: #c6dbe5;
+  --border-color: rgba(255, 255, 255, 0.24);
+  --accent-text: #ffd27a;
+  color: var(--text-primary);
+  color-scheme: dark;
+}
+
+.deep {
+  --page-bg: var(--deep);
+}
+
+.sea-bed {
+  --page-bg: var(--floor);
+}
+
+/* Surface: the near water rises over the far water as you go under. */
+.surface {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 72%);
+}
+
+.surface .stars {
+  bottom: 38%;
+  opacity: var(--stars);
+}
+
+.surface-sun {
+  position: absolute;
+  top: 112px;
+  left: 58%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 80px 34px var(--sun-glow);
+  transform: translateY(calc(var(--p, 0) * 190px));
+}
+
+.surface-cloud {
+  position: absolute;
+  fill: var(--cloud);
+  animation: cloud-drift 38s ease-in-out infinite alternate;
+}
+
+.surface-cloud-1 {
+  bottom: 318px;
+  left: 46%;
+  width: 210px;
+}
+
+.surface-cloud-2 {
+  right: -90px;
+  bottom: 372px;
+  width: 240px;
+  animation-duration: 50s;
+}
+
+.sea {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  display: block;
+  overflow: visible;
+  width: max(100%, 2880px);
+  transform: translate(-50%, calc(var(--p, 0) * var(--lag, 0px)));
+}
+
+.sea-water {
+  fill: var(--water);
+}
+
+.sea-far {
+  --lag: 150px;
+  --water: var(--sea-far);
+}
+
+.sea-mid {
+  --lag: 105px;
+  --water: var(--sea-mid);
+  --swell: 160px;
+  --swell-time: 15s;
+}
+
+.sea-near {
+  --lag: 60px;
+  --water: var(--sea-near);
+  --swell: 240px;
+  --swell-time: 18s;
+}
+
+.sea-front {
+  --water: var(--shallows);
+  --swell: 320px;
+  --swell-time: 20s;
+}
+
+.swell {
+  stroke: var(--foam);
+  stroke-width: 3;
+  animation: swell var(--swell-time) linear infinite;
+}
+
+.island-far {
+  fill: var(--island-far);
+}
+
+.island-near {
+  fill: var(--island-near);
+}
+
+.palm-trunk {
+  fill: none;
+  stroke: var(--palm-trunk);
+  stroke-width: 3;
+}
+
+.palm-leaves {
+  fill: var(--palm);
+}
+
+.bangka {
+  transform-origin: 0 10px;
+  animation: bob 6s ease-in-out infinite alternate;
+}
+
+.bangka-mast,
+.bangka-arm,
+.bangka-float,
+.bangka-trim {
+  fill: none;
+  stroke: #6b4527;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.bangka-float {
+  stroke: #d9a45c;
+  stroke-width: 6;
+}
+
+.bangka-trim {
+  stroke: #e0793a;
+}
+
+.bangka-hull {
+  fill: #f7efe0;
+}
+
+body.dark .bangka-hull {
+  fill: #b9c4d0;
+}
+
+.bangka-sail,
+.bangka-jib {
+  fill: var(--sail);
+}
+
+.bangka-stripe {
+  fill: #e0793a;
+}
+
+.anchor-line {
+  fill: none;
+  stroke: var(--rope);
+  stroke-width: 6;
+}
+
+/* Shallows: the anchor line runs from project to project. */
+.trail-area.shallows {
+  --trail: var(--rope);
+  --trail-width: 6;
+  --trail-width-narrow: 5;
+  --trail-stop: #fff;
+  background: linear-gradient(var(--shallows) 70%, var(--lagoon));
+}
+
+/* Sunlight from the surface. */
+.trail-area.shallows::before {
+  position: absolute;
+  height: min(1100px, 60%);
+  background: linear-gradient(
+    104deg,
+    transparent 8%,
+    var(--rays) 11% 15%,
+    transparent 21% 33%,
+    var(--rays) 36% 38%,
+    transparent 43% 55%,
+    var(--rays) 59% 66%,
+    transparent 72% 82%,
+    var(--rays) 85% 87%,
+    transparent 91%
+  );
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, transparent);
+  content: "";
+  inset: 0;
+  bottom: auto;
+}
+
+.sea-life {
+  animation: swim 9s ease-in-out infinite alternate;
+}
+
+.sea-life-slow {
+  animation-duration: 14s;
+}
+
+.fish-body {
+  fill: #f2a640;
+}
+
+.fish-fin {
+  fill: #dd7a35;
+}
+
+.fish-stripe {
+  fill: #fff3dc;
+}
+
+.fish-eye {
+  fill: #1d2b33;
+}
+
+.turtle-skin {
+  fill: #7fae6e;
+}
+
+.turtle-shell {
+  fill: #4c7f5e;
+}
+
+.turtle-plates {
+  fill: none;
+  stroke: #7fae6e;
+  stroke-width: 3;
+}
+
+/* Lagoon: the live camp is an island in the water, with no frame. */
+.lagoon.page-section {
+  padding-bottom: 260px;
+  border-top: 0;
+  /* Below it the bottom drops away. */
+  background: linear-gradient(
+    var(--lagoon) calc(100% - 240px),
+    var(--drop) calc(100% - 100px),
+    var(--reef)
+  );
+}
+
+body.light .lagoon .live-demo-frame {
+  border-color: transparent;
+  background: var(--lagoon);
+}
+
+body.light .lagoon .live-demo-frame.is-active {
+  border-color: rgba(12, 43, 58, 0.35);
+}
+
+/* The reef and the deep have no scenery yet, only their depth. */
+.reef.page-section,
+.deep.page-section {
+  border-top: 0;
+  padding-bottom: 200px;
+  background: linear-gradient(var(--reef) calc(100% - 200px), var(--deep));
+}
+
+.deep.page-section {
+  background: linear-gradient(var(--deep) calc(100% - 200px), var(--floor));
+}
+
+/* The sea floor. */
+.sea-bed.page-section {
+  padding-bottom: 0;
+  border-top: 0;
+  background: var(--floor);
+}
+
+.sea-floor {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  /* Out to the edges of the window, past the section's side padding. */
+  margin: 1rem -1.25rem 0;
+}
+
+.sea-floor svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: block;
+  width: max(100%, 2880px);
+  transform: translateX(-50%);
+}
+
+.sea-floor-sand {
+  fill: #16324a;
+}
+
+.sea-floor-light {
+  fill: #a98a5a;
+  opacity: 0.45;
+}
+
+.kelp-stem {
+  fill: none;
+  stroke-width: 4;
+}
+
+.kelp-back {
+  --kelp: #0f3d4b;
+}
+
+.kelp-front {
+  --kelp: #1a5a59;
+}
+
+.kelp-stem {
+  stroke: var(--kelp);
+}
+
+.kelp-leaves {
+  fill: var(--kelp);
+}
+
+.kelp-back,
+.kelp-front {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 8s ease-in-out infinite alternate;
+}
+
+.kelp-front {
+  animation-duration: 6s;
+}
+
+.coral {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.coral-pink {
+  stroke: #a5566b;
+}
+
+.coral-gold {
+  stroke: #a8743f;
+}
+
+.anchor {
+  fill: none;
+  stroke: #6f8798;
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.lantern-metal {
+  fill: #b9803c;
+}
+
+.lantern-frame {
+  fill: none;
+  stroke: #b9803c;
+  stroke-width: 3.5;
+}
+
+.lantern-bars {
+  stroke-width: 2.5;
+}
+
+.lantern-glass {
+  fill: #ffe7a6;
+}
+
+.lantern-flame {
+  fill: #f59a35;
+}
+
+.lantern-glow {
+  animation: glimmer 3.2s ease-in-out infinite alternate;
+}
+
+.bubble {
+  fill: none;
+  stroke: rgba(210, 240, 245, 0.8);
+  stroke-width: 1.4;
+  opacity: 0;
+  animation: bubble-up 6.6s linear infinite;
+}
+
+.footer.sea-bed {
+  border-top: 0;
+  background: #16324a;
+}
+
+@media (max-width: 740px) {
+  /* The line moves to the left margin on phones, so it stops at the boat. */
+  .sea-front .anchor-line {
+    display: none;
+  }
+
+  .surface-sun {
+    left: 66%;
+  }
+
+  /* These would sit behind the buttons. */
+  .surface-cloud {
+    display: none;
+  }
+}
+
+@keyframes swell {
+  to {
+    transform: translateX(var(--swell));
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(-3px) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(4px) rotate(1.8deg);
+  }
+}
+
+@keyframes cloud-drift {
+  to {
+    transform: translateX(60px);
+  }
+}
+
+@keyframes swim {
+  from {
+    transform: translate(26px, 3px);
+  }
+  to {
+    transform: translate(-26px, -5px);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: skewX(-1.5deg);
+  }
+  to {
+    transform: skewX(1.5deg);
+  }
+}
+
+@keyframes glimmer {
+  from {
+    opacity: 0.8;
+  }
+}
+
+@keyframes bubble-up {
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: translate(10px, -215px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-cloud,
+  .swell,
+  .bangka,
+  .sea-life,
+  .kelp-back,
+  .kelp-front,
+  .lantern-glow,
+  .bubble {
+    animation: none;
+  }
+}

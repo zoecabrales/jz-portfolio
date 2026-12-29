@@ -13,6 +13,11 @@
   background: var(--page-bg);
 }
 
+/* In a world the bar takes the colour of the section behind it. */
+body:is(.camp, .dive) .header:not(.menu-open) {
+  border-color: transparent;
+}
+
 .header-inner {
   display: flex;
   max-width: calc(1120px + 2.5rem);

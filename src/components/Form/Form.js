@@ -1,7 +1,7 @@
 import "./FormStyles.css";
 import React from "react";
 import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
-import Campfire from "../Camp/Campfire";
+import { useWorld } from "../../context/WorldContext";
 import { EMAIL, RESUME_URL } from "../data/links";
 
 const SOCIAL_LINKS = [
@@ -19,6 +19,8 @@ const SOCIAL_LINKS = [
 ];
 
 const Form = () => {
+  const { world } = useWorld();
+
   // There is no mail server, so this opens a draft in the visitor's email app.
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -31,10 +33,10 @@ const Form = () => {
   };
 
   return (
-    <section id="contact" className="page-section night">
+    <section id="contact" className={`page-section ${world.sections.contact ?? ""}`}>
       <div className="page-wrap contact-grid">
         <div>
-          <h2 className="section-heading">Have a seat, let’s talk</h2>
+          <h2 className="section-heading">{world.contactTitle ?? "Contact"}</h2>
           <p className="section-intro">
             Have a role or a project in mind? I’d like to hear about it.
           </p>
@@ -93,7 +95,7 @@ const Form = () => {
           </p>
         </form>
       </div>
-      <Campfire />
+      {world.ContactEnd && <world.ContactEnd />}
     </section>
   );
 };

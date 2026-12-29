@@ -1,7 +1,6 @@
 import React from "react";
 import Pines from "./Pines";
 import { TREELINE, WIDTH, HEIGHT, CENTER } from "./scenery";
-import "./Camp.css";
 
 /** The end of the day: a campfire in a clearing. */
 const Campfire = () => (

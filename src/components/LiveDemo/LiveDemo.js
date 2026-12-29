@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import preview from "../../assets/agent-camp.jpg";
-import Clouds from "../Camp/Clouds";
+import { useWorld } from "../../context/WorldContext";
 import "./LiveDemo.css";
 
 const DEMO_URL = "https://agent-camp.vercel.app";
@@ -8,6 +8,7 @@ const DEMO_URL = "https://agent-camp.vercel.app";
 const WIDE_SCREEN = "(min-width: 741px)";
 
 const LiveDemo = () => {
+  const { world } = useWorld();
   const frameRef = useRef(null);
   const [wide, setWide] = useState(() => window.matchMedia(WIDE_SCREEN).matches);
   const [near, setNear] = useState(false);
@@ -48,10 +49,10 @@ const LiveDemo = () => {
   return (
     <section
       id="camp"
-      className="page-section midday"
+      className={`page-section ${world.sections.camp ?? ""}`}
       aria-labelledby="live-demo-title"
     >
-      <Clouds />
+      {world.LiveDemoBack && <world.LiveDemoBack />}
       <div className="page-wrap">
         <h2 id="live-demo-title" className="section-heading">
           Try Agent Camp

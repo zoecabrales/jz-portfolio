@@ -1,7 +1,8 @@
 import React from "react";
+import "./Stars.css";
 
 const Stars = ({ stars }) => (
-  <div className="camp-stars">
+  <div className="stars">
     {stars.map(([x, y, size, delay]) => (
       <i
         key={`${x}-${y}`}

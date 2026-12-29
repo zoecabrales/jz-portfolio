@@ -1,8 +1,8 @@
 import React from "react";
 import Hills from "./Hills";
-import Stars from "./Stars";
-import { CENTER, HEIGHT, front, makeStars } from "./scenery";
-import "./Camp.css";
+import Stars from "../Scenery/Stars";
+import { makeStars } from "../Scenery/random";
+import { CENTER, HEIGHT, front } from "./scenery";
 
 const STARS = makeStars(60, 7);
 const TENT_X = CENTER + 400;

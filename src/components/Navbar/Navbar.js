@@ -3,6 +3,8 @@ import "./NavbarStyles.css";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import ThemeToggleButton from "../Button/ThemeButton";
+import WorldButton from "../Button/WorldButton";
+import { useWorld } from "../../context/WorldContext";
 import useActiveSection from "../../hooks/useActiveSection";
 
 const SECTIONS = [
@@ -14,16 +16,8 @@ const SECTIONS = [
 // "home" (the intro) and "camp" (inside Projects) are not in the menu, but the
 // bar takes their colours. "camp" comes first because the first match wins.
 const SECTION_IDS = ["home", "camp", ...SECTIONS.map(({ id }) => id)];
-const SECTION_COLORS = {
-  home: "header-sky",
-  projects: "header-meadow",
-  camp: "header-midday",
-  experience: "header-golden",
-  about: "dusk",
-  contact: "night",
-};
-
 const Navbar = () => {
+  const { world } = useWorld();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const activeSection = useActiveSection(SECTION_IDS);
@@ -43,7 +37,7 @@ const Navbar = () => {
     <header
       className={`header ${scrolled ? "header-bg" : ""} ${
         open ? "menu-open" : ""
-      } ${SECTION_COLORS[activeSection] ?? ""}`}
+      } ${world.sections[activeSection] ?? ""}`}
     >
       <div className="header-inner">
         <Link
@@ -72,6 +66,7 @@ const Navbar = () => {
             ))}
           </ul>
         </nav>
+        <WorldButton />
         <ThemeToggleButton />
         <button
           type="button"

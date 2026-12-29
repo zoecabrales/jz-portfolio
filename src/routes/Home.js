@@ -2,7 +2,8 @@ import React from "react";
 import Navbar from "../components/Navbar/Navbar";
 import HeroImg from "../components/Home/HeroImg";
 import LiveDemo from "../components/LiveDemo/LiveDemo";
-import Trail, { alongProjects } from "../components/Camp/Trail";
+import Trail, { alongProjects } from "../components/Scenery/Trail";
+import { useWorld } from "../context/WorldContext";
 import Footer from "../components/Footer/Footer";
 import AboutContent from "../components/About/AboutContent";
 import Experience from "../components/Experience/Experience";
@@ -15,13 +16,19 @@ import "../components/common/SectionHeadingStyles.css";
 // used by the Navbar links and the redirects in App.js.
 // Mobile projects (MobileCardData) are hidden for now.
 const Home = () => {
+  const { world } = useWorld();
+
   return (
     <>
       <Navbar />
       <main>
         <HeroImg />
         <div id="projects">
-          <Trail measure={alongProjects} className="morning">
+          <Trail
+            measure={alongProjects}
+            className={world.sections.projects}
+            Gap={world.ProjectGap}
+          >
             <section className="page-section" aria-labelledby="projects-title">
               <div className="page-wrap">
                 <h2 id="projects-title" className="section-heading">

@@ -4,10 +4,11 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import Avatar from "../../assets/avatar.jpg";
 import { RESUME_URL } from "../data/links";
-import DawnScene from "../Camp/DawnScene";
+import { useWorld } from "../../context/WorldContext";
 import useScrollProgress from "../../hooks/useScrollProgress";
 
 const HeroImg = () => {
+  const { world } = useWorld();
   const ref = useRef(null);
   useScrollProgress(ref);
 
@@ -18,7 +19,7 @@ const HeroImg = () => {
       className="hero"
       aria-labelledby="hero-title"
     >
-      <DawnScene />
+      {world.Intro && <world.Intro />}
       <div className="page-wrap hero-inner">
         <div className="hero-copy">
           <h1 id="hero-title">

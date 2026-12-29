@@ -1,5 +1,4 @@
 import React from "react";
-import "./Camp.css";
 
 /** Midday clouds, drifting behind the live camp. */
 const Clouds = () => (

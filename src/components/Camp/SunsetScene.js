@@ -1,7 +1,6 @@
 import React, { useRef } from "react";
 import useScrollProgress from "../../hooks/useScrollProgress";
 import Hills from "./Hills";
-import "./Camp.css";
 
 /** The sun goes down behind the hills, between Experience and About. */
 const SunsetScene = () => {
