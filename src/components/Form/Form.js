@@ -1,6 +1,7 @@
 import "./FormStyles.css";
 import React from "react";
 import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import Campfire from "../Camp/Campfire";
 import { EMAIL, RESUME_URL } from "../data/links";
 
 const SOCIAL_LINKS = [
@@ -30,12 +31,12 @@ const Form = () => {
   };
 
   return (
-    <section id="contact" className="page-section">
+    <section id="contact" className="page-section night">
       <div className="page-wrap contact-grid">
         <div>
-          <h2 className="section-heading">Contact</h2>
+          <h2 className="section-heading">Have a seat, let’s talk</h2>
           <p className="section-intro">
-            Have a role or a project in mind? Let’s have a chat.
+            Have a role or a project in mind? I’d like to hear about it.
           </p>
           <ul className="contact-details">
             <li>
@@ -92,6 +93,7 @@ const Form = () => {
           </p>
         </form>
       </div>
+      <Campfire />
     </section>
   );
 };

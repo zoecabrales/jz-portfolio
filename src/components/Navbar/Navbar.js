@@ -11,7 +11,13 @@ const SECTIONS = [
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
-const SECTION_IDS = SECTIONS.map(({ id }) => id);
+// "home" is the intro: not in the menu, but the bar takes its colours.
+const SECTION_IDS = ["home", ...SECTIONS.map(({ id }) => id)];
+const SECTION_COLORS = {
+  home: "header-sky",
+  projects: "header-meadow",
+  contact: "night",
+};
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -31,7 +37,7 @@ const Navbar = () => {
     <header
       className={`header ${scrolled ? "header-bg" : ""} ${
         open ? "menu-open" : ""
-      }`}
+      } ${SECTION_COLORS[activeSection] ?? ""}`}
     >
       <div className="header-inner">
         <Link

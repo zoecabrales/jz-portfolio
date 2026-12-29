@@ -12,16 +12,19 @@ export const useTheme = () => {
   return context;
 };
 
+// Not "theme": the old site saved "dark" there for every visitor, chosen or not.
+const STORAGE_KEY = "camp-theme";
+
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
+    const savedTheme = localStorage.getItem(STORAGE_KEY);
     return savedTheme === "light" || savedTheme === "dark"
       ? savedTheme
-      : "dark";
+      : "light";
   });
 
   useEffect(() => {
-    localStorage.setItem("theme", theme);
+    localStorage.setItem(STORAGE_KEY, theme);
     document.body.classList.remove("light", "dark");
     document.body.classList.add(theme);
   }, [theme]);

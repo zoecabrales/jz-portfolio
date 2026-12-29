@@ -1,13 +1,24 @@
 import "./HeroImgStyles.css";
 
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import Avatar from "../../assets/avatar.jpg";
 import { RESUME_URL } from "../data/links";
+import DawnScene from "../Camp/DawnScene";
+import useScrollProgress from "../../hooks/useScrollProgress";
 
 const HeroImg = () => {
+  const ref = useRef(null);
+  useScrollProgress(ref);
+
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section
+      ref={ref}
+      id="home"
+      className="hero"
+      aria-labelledby="hero-title"
+    >
+      <DawnScene />
       <div className="page-wrap hero-inner">
         <div className="hero-copy">
           <h1 id="hero-title">

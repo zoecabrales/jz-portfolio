@@ -1,14 +1,22 @@
 .hero {
+  --text-primary: var(--hero-ink);
+  --text-secondary: var(--hero-ink-soft);
+  --accent-text: var(--hero-accent);
+  --border-color: var(--hero-ink-soft);
+  position: relative;
+  z-index: 0;
   display: flex;
-  min-height: min(100svh, 780px);
+  min-height: min(100svh, 1000px);
   align-items: center;
-  padding: calc(var(--header-height) + 2.5rem) 1.25rem 4rem;
+  /* Room for the hills in DawnScene. */
+  padding: calc(var(--header-height) + 1.5rem) 1.25rem 250px;
+  color: var(--text-primary);
 }
 
 .hero-inner {
   display: grid;
   width: 100%;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   align-items: center;
   gap: clamp(2rem, 7vw, 6rem);
 }
@@ -57,7 +65,7 @@
 @media (max-width: 740px) {
   .hero {
     min-height: 0;
-    padding-bottom: 3.5rem;
+    padding-bottom: 270px;
   }
 
   .hero-inner {

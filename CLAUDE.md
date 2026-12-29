@@ -13,8 +13,11 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - The site is one page. `src/routes/Home.js`: section order and ids. `src/App.js`: redirects from the old page URLs.
 - `src/components/Navbar/Navbar.js`: menu links, matched to the section ids.
 - `src/components/data/WorkCardData.js`: project cards (`MobileCardData.js` is hidden for now).
+- `src/components/Camp/`: the "day at the camp" scenery (dawn hills, project trail, sunset,
+  campfire). `scenery.js` draws the hills and trees; colours are at the top of `Camp.css`.
+  `src/hooks/useScrollProgress.js` sets `--p` (0 to 1) as the page scrolls.
 - `src/components/LiveDemo/`: the Agent Camp section. It embeds
   `https://agent-camp.vercel.app/?embed` on wide screens and shows
   `src/assets/agent-camp.jpg` on phones. The demo itself lives in `~/agent-office`.
 - `src/components/data/`: text content (projects, experience, certificates, contact links).
-- Colours, theme variables and buttons: `src/index.css` (dark by default, `body.light` for light).
+- Colours, theme variables and buttons: `src/index.css` (light, "day", by default; `body.dark` is "night").
