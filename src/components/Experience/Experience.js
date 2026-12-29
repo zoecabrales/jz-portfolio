@@ -11,11 +11,12 @@ const Experience = () => {
         <h2 className="section-heading">Experience</h2>
         <Trail measure={alongJobs}>
           <ol className="experience-list">
-            {ExpCardData.map(({ company, project, role, contract, duties }) => (
+            {ExpCardData.map(({ company, project, role, contract, dates, duties }) => (
               <li key={company} className="experience-item">
                 <div className="experience-sign">
                   <h3>{role}</h3>
                   <p className="experience-company">{company}</p>
+                  {dates && <p className="experience-dates">{dates}</p>}
                   <p className="experience-contract">{contract}</p>
                 </div>
                 <div>

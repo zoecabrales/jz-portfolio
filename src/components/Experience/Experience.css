@@ -56,6 +56,7 @@
   font-weight: 600;
 }
 
+.experience-dates,
 .experience-contract,
 .experience-duties {
   color: var(--text-secondary);

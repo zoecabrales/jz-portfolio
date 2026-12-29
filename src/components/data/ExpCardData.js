@@ -20,6 +20,7 @@ const ExpCardData = [
     project: "Applications Development",
     role: "ServiceNow Admin/Developer",
     contract: "Full-time",
+    dates: "Dec 2022 – Present",
     duties: [
       "ITSM Module",
       "Flow Designer automations",
@@ -35,6 +36,7 @@ const ExpCardData = [
     project: "PollenLov",
     role: "React Native Developer",
     contract: "Part-time (ended)",
+    dates: "Dec 2023",
     duties: [
       "React Native Expo",
       "Expo router",
@@ -50,6 +52,7 @@ const ExpCardData = [
     project: "My Unique Moments",
     role: "Junior Application Developer",
     contract: "Full-time (ended)",
+    dates: "Oct 2021 – May 2022",
     duties: [
       "Code refactoring",
       "Test flight deployment",

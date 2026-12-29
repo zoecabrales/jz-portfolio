@@ -550,14 +550,6 @@ body.light .sunset {
   fill: #7a4e2b;
 }
 
-.log-end {
-  fill: #d8a86a;
-}
-
-.log-ring {
-  fill: #b98549;
-}
-
 .flame {
   transform-box: fill-box;
   transform-origin: 50% 100%;
