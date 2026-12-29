@@ -1,5 +1,6 @@
 import React from "react";
 import CertData from "../data/CertData";
+import TentsScene from "../Camp/TentsScene";
 import "./AboutContentStyles.css";
 
 const SKILLS = [
@@ -17,7 +18,7 @@ const SKILLS = [
 
 const AboutContent = () => {
   return (
-    <section id="about" className="page-section">
+    <section id="about" className="page-section dusk">
       <div className="page-wrap about-grid">
         <div>
           <h2 className="section-heading">About</h2>
@@ -53,6 +54,7 @@ const AboutContent = () => {
           </ul>
         </div>
       </div>
+      <TentsScene />
     </section>
   );
 };

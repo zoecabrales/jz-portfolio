@@ -15,6 +15,18 @@ body.light {
   --pine-light: #3f8f5e;
   --pine-dark: #2b6f49;
   --meadow: #e3eccf;
+  /* Exactly the sky of the live camp, so its frame disappears. */
+  --noon: #bfe3f2;
+  --afternoon: #eee9d4;
+  --golden: #fbe2b2;
+  --sunset-middle: #f6b27c;
+  --sunset-low: #e08a86;
+  --sunset-mist: #e79a8b;
+  --sunset-far: #b9748f;
+  --sunset-mid: #8c5b8c;
+  --sunset-near: #604a80;
+  --dusk: #352d5a;
+  --dusk-low: #4a4583;
   --trail: #cfae74;
   --tent-door: #59351f;
   --stars: 0;
@@ -38,6 +50,17 @@ body.dark {
   --pine-light: #1f4a42;
   --pine-dark: #163833;
   --meadow: #101f1f;
+  --noon: #0f1c30;
+  --afternoon: #111b30;
+  --golden: #131b30;
+  --sunset-middle: #1d2949;
+  --sunset-low: #34446f;
+  --sunset-mist: #2c3c5c;
+  --sunset-far: #28385a;
+  --sunset-mid: #1f3148;
+  --sunset-near: #182440;
+  --dusk: #171b3a;
+  --dusk-low: #2b3563;
   --trail: #8a7450;
   --tent-door: #ffcf7a;
   --stars: 1;
@@ -57,13 +80,25 @@ body.dark {
   --page-bg: var(--meadow);
 }
 
+.header-midday {
+  --page-bg: var(--noon);
+}
+
+.header-golden {
+  --page-bg: var(--golden);
+}
+
 .header.header-sky:not(.menu-open),
+.header.header-midday:not(.menu-open),
+.header.header-golden:not(.menu-open),
+.header.dusk:not(.menu-open),
 .header.header-meadow:not(.menu-open),
 .header.night:not(.menu-open) {
   border-color: transparent;
 }
 
-/* The end of the page is at night in both themes. */
+/* About is at dusk and Contact at night in both themes. */
+.dusk,
 .night {
   --night: #0e1730;
   --page-bg: var(--night);
@@ -76,6 +111,11 @@ body.dark {
   --pine-dark: #11272f;
   color: var(--text-primary);
   color-scheme: dark;
+}
+
+.dusk {
+  --page-bg: var(--dusk);
+  --text-secondary: #cdc6dd;
 }
 
 .pine-light {
@@ -130,7 +170,7 @@ body.dark {
   opacity: var(--stars);
 }
 
-.dawn-sun {
+.sun {
   position: absolute;
   bottom: 176px;
   left: calc(50% + 20px);
@@ -142,7 +182,7 @@ body.dark {
   transform: translateY(calc(var(--p, 0) * -150px));
 }
 
-.dawn-hill {
+.hill {
   position: absolute;
   bottom: -1px;
   left: 50%;
@@ -151,22 +191,22 @@ body.dark {
   transform: translate(-50%, calc(var(--p, 0) * var(--lag, 0px)));
 }
 
-.dawn-far {
+.hill-far {
   --lag: 150px;
   --hill: var(--hill-far);
 }
 
-.dawn-mid {
+.hill-mid {
   --lag: 95px;
   --hill: var(--hill-mid);
 }
 
-.dawn-near {
+.hill-near {
   --lag: 45px;
   --hill: var(--hill-near);
 }
 
-.dawn-front {
+.hill-front {
   --hill: var(--meadow);
   --mist: var(--meadow);
 }
@@ -196,15 +236,18 @@ body.dark {
 }
 
 /* Morning: the trail between the projects. */
+.morning {
+  background: linear-gradient(var(--meadow) 82%, var(--noon));
+}
+
+.morning .page-section {
+  position: relative;
+  border-top: 0;
+}
+
 /* No z-index here: it would trap the project pop-ups under the menu bar. */
 .trail-area {
   position: relative;
-  background: linear-gradient(var(--meadow) 82%, var(--page-bg));
-}
-
-.trail-area .page-section {
-  position: relative;
-  border-top: 0;
 }
 
 .trail {
@@ -220,12 +263,12 @@ body.dark {
   stroke-width: 26;
 }
 
-.trail-stacked path {
+.trail-narrow path {
   stroke-width: 14;
 }
 
 .trail-walked,
-.trail-stacked path {
+.trail-narrow path {
   stroke-linecap: round;
 }
 
@@ -249,31 +292,31 @@ body.dark {
   opacity: calc((var(--p, 1) - var(--at)) * 30);
 }
 
-.trail-area .project-card {
+.morning .project-card {
   padding: 0;
   border-top: 0;
 }
 
-.trail-area .project-card:not(:first-of-type) {
+.morning .project-card:not(:first-of-type) {
   margin-top: clamp(5rem, 10vw, 8rem);
 }
 
 @media (min-width: 741px) {
-  .trail-area .project-card {
+  .morning .project-card {
     gap: clamp(4rem, 8vw, 6.5rem);
   }
 
-  .trail-area .project-card:nth-of-type(even) {
+  .morning .project-card:nth-of-type(even) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 
-  .trail-area .project-card:nth-of-type(even) .project-preview {
+  .morning .project-card:nth-of-type(even) .project-preview {
     order: 1;
   }
 }
 
 @media (max-width: 740px) {
-  .trail-area .project-card {
+  .morning .project-card {
     padding-left: 2.25rem;
   }
 
@@ -282,31 +325,191 @@ body.dark {
   }
 }
 
-/* Sunset, then the campfire. */
-.nightfall {
+/* Midday: the live camp sits in the sky with no frame around it. */
+.midday.page-section {
   position: relative;
-  height: clamp(320px, 62vh, 560px);
   overflow: hidden;
+  padding-bottom: 260px;
+  border-top: 0;
+  /* The afternoon turns gold below the camp. */
   background: linear-gradient(
-    var(--page-bg),
-    #fbdcb4 20%,
-    #f0a987 38%,
-    #a86d92 58%,
-    #4a4277 78%,
-    #0e1730
+    var(--noon) calc(100% - 240px),
+    var(--afternoon) calc(100% - 120px),
+    var(--golden)
   );
 }
 
-body.dark .nightfall {
-  height: 180px;
-  background: linear-gradient(var(--page-bg), #0e1730);
+.midday .page-wrap {
+  position: relative;
 }
 
-.nightfall .camp-stars {
-  top: 60%;
-  opacity: calc((var(--p, 1) - 0.4) * 2);
+body.light .midday .live-demo-frame {
+  border-color: transparent;
+  background: var(--noon);
+  /* Soft sides, so clouds fade out as they pass behind it. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
 }
 
+/* While the camp has the mouse, show where its edges are. */
+body.light .midday .live-demo-frame.is-active {
+  border-color: rgba(20, 40, 58, 0.35);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.clouds {
+  position: absolute;
+  inset: 0;
+}
+
+body.dark .clouds {
+  display: none;
+}
+
+.cloud {
+  position: absolute;
+  width: 190px;
+  fill: #fff;
+  opacity: 0.65;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.cloud-1 {
+  top: 70px;
+  right: 9%;
+}
+
+.cloud-2 {
+  top: 165px;
+  right: 25%;
+  width: 110px;
+  animation-duration: 34s;
+}
+
+/* On smaller screens the top two would sit behind the text. */
+@media (max-width: 1000px) {
+  .cloud.cloud-1,
+  .cloud.cloud-2 {
+    display: none;
+  }
+}
+
+.cloud-3 {
+  top: 48%;
+  left: -40px;
+  width: 150px;
+  animation-duration: 40s;
+}
+
+.cloud-4 {
+  right: -30px;
+  bottom: 14%;
+  width: 170px;
+  animation-duration: 30s;
+}
+
+/* Golden hour: jobs are signs along the trail, then the sun sets. */
+.golden-hour.page-section {
+  padding-bottom: 0;
+  border-top: 0;
+  background: var(--golden);
+}
+
+.golden-hour .trail {
+  -webkit-mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 6% 88%, transparent);
+}
+
+body.light .golden-hour {
+  --trail: #c4935a;
+  --meadow: #fff3d9;
+}
+
+.sunset,
+.tents {
+  position: relative;
+  overflow: hidden;
+  /* Out to the edges of the window, past the section's side padding. */
+  margin: 0 -1.25rem;
+}
+
+.sunset {
+  --hill-far: var(--sunset-far);
+  --hill-mid: var(--sunset-mid);
+  --hill-near: var(--sunset-near);
+  --meadow: var(--dusk);
+  --mist: var(--sunset-mist);
+  height: 560px;
+  background: linear-gradient(
+    var(--golden),
+    var(--sunset-middle) 38%,
+    var(--sunset-low) 62%
+  );
+}
+
+body.light .sunset {
+  --sun: #ffe9a8;
+  --sun-glow: rgba(255, 214, 120, 0.7);
+  --pine-light: #57427a;
+  --pine-dark: #45346a;
+}
+
+.sunset .sun {
+  bottom: 300px;
+  left: calc(50% - 52px);
+  transform: translateY(calc(var(--p, 0.45) * 190px));
+}
+
+.sunset .hill {
+  /* Shorter moves than at dawn: the whole scene is on screen at once. */
+  transform: translate(-50%, calc((1 - var(--p, 1)) * var(--lag, 0px) * 0.6));
+}
+
+/* Dusk: tents light up one by one. */
+.dusk.page-section {
+  padding-top: 5.5rem;
+  padding-bottom: 0;
+  border-top: 0;
+  background: var(--dusk);
+}
+
+.tents {
+  height: 480px;
+  background: linear-gradient(var(--dusk), var(--dusk-low) 60%);
+}
+
+.tents svg {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  display: block;
+  width: max(100%, 2880px);
+  transform: translateX(-50%);
+}
+
+.tents .pine-light {
+  fill: #28305a;
+}
+
+.tents .pine-dark {
+  fill: #1f264b;
+}
+
+.tents-ground {
+  fill: var(--night);
+}
+
+.tents .camp-stars {
+  bottom: 45%;
+  opacity: calc((var(--p, 1) - 0.25) * 2.5);
+}
+
+.tent-light {
+  opacity: calc((var(--p, 1) - var(--at)) * 12);
+}
+
+/* Night: the campfire. */
 .night.page-section {
   /* Clears the menu bar when the menu jumps here. */
   padding-top: 5.5rem;
@@ -405,6 +608,12 @@ body.dark .nightfall {
   }
 }
 
+@keyframes drift {
+  to {
+    transform: translateX(-70px);
+  }
+}
+
 @keyframes flicker {
   from {
     transform: scale(1.04, 0.92) skewX(-2deg);
@@ -432,6 +641,7 @@ body.dark .nightfall {
 
 @media (prefers-reduced-motion: reduce) {
   .camp-stars i,
+  .cloud,
   .flame,
   .campfire-glow,
   .spark {

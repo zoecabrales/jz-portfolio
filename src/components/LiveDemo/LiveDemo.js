@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import preview from "../../assets/agent-camp.jpg";
+import Clouds from "../Camp/Clouds";
 import "./LiveDemo.css";
 
 const DEMO_URL = "https://agent-camp.vercel.app";
@@ -45,7 +46,12 @@ const LiveDemo = () => {
   }, []);
 
   return (
-    <section className="page-section" aria-labelledby="live-demo-title">
+    <section
+      id="camp"
+      className="page-section midday"
+      aria-labelledby="live-demo-title"
+    >
+      <Clouds />
       <div className="page-wrap">
         <h2 id="live-demo-title" className="section-heading">
           Try Agent Camp
@@ -59,7 +65,7 @@ const LiveDemo = () => {
 
         <div
           ref={frameRef}
-          className="live-demo-frame"
+          className={`live-demo-frame ${active ? "is-active" : ""}`}
           onMouseLeave={() => setActive(false)}
         >
           {wide && near && (

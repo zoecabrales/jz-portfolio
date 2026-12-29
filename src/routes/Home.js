@@ -2,8 +2,7 @@ import React from "react";
 import Navbar from "../components/Navbar/Navbar";
 import HeroImg from "../components/Home/HeroImg";
 import LiveDemo from "../components/LiveDemo/LiveDemo";
-import ProjectTrail from "../components/Camp/ProjectTrail";
-import Nightfall from "../components/Camp/Nightfall";
+import Trail, { alongProjects } from "../components/Camp/Trail";
 import Footer from "../components/Footer/Footer";
 import AboutContent from "../components/About/AboutContent";
 import Experience from "../components/Experience/Experience";
@@ -22,7 +21,7 @@ const Home = () => {
       <main>
         <HeroImg />
         <div id="projects">
-          <ProjectTrail>
+          <Trail measure={alongProjects} className="morning">
             <section className="page-section" aria-labelledby="projects-title">
               <div className="page-wrap">
                 <h2 id="projects-title" className="section-heading">
@@ -38,12 +37,11 @@ const Home = () => {
                 </div>
               </div>
             </section>
-          </ProjectTrail>
+          </Trail>
           <LiveDemo />
         </div>
         <Experience />
         <AboutContent />
-        <Nightfall />
         <Form />
       </main>
       <Footer />

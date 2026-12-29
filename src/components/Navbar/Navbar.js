@@ -11,11 +11,15 @@ const SECTIONS = [
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
-// "home" is the intro: not in the menu, but the bar takes its colours.
-const SECTION_IDS = ["home", ...SECTIONS.map(({ id }) => id)];
+// "home" (the intro) and "camp" (inside Projects) are not in the menu, but the
+// bar takes their colours. "camp" comes first because the first match wins.
+const SECTION_IDS = ["home", "camp", ...SECTIONS.map(({ id }) => id)];
 const SECTION_COLORS = {
   home: "header-sky",
   projects: "header-meadow",
+  camp: "header-midday",
+  experience: "header-golden",
+  about: "dusk",
   contact: "night",
 };
 
@@ -30,6 +34,8 @@ const Navbar = () => {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  const currentLink = activeSection === "camp" ? "projects" : activeSection;
 
   const close = () => setOpen(false);
 
@@ -58,7 +64,7 @@ const Navbar = () => {
                 <Link
                   to={`/#${id}`}
                   onClick={close}
-                  aria-current={activeSection === id ? "location" : undefined}
+                  aria-current={currentLink === id ? "location" : undefined}
                 >
                   {label}
                 </Link>
