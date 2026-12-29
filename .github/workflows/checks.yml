@@ -1,0 +1,50 @@
+# Runs on every push to main and on pull requests. Each check is its
+# own job, so they run side by side and GitHub shows which one broke: build.
+# all_checks passes only when every check passed: the one check to require in a branch rule.
+# Vercel deploys every push to main, so this is the check that a push won't break the live site.
+# On GitHub, CI=true makes Create React App fail the build on lint warnings, so it lints too.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A new push to a pull request replaces the run for the older commit
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The checks only read the code
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Production build
+        run: npm run build
+
+  all_checks:
+    if: ${{ always() }}
+    needs: [build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = "success" ] || { echo "A check did not pass ($r)"; exit 1; }
+          done
