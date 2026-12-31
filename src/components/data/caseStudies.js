@@ -1,18 +1,9 @@
-import devoReading from "../../assets/DR3.jpg";
-import devoHome from "../../assets/DR6.jpg";
-import devoBook from "../../assets/DR8.jpg";
-import devoCard from "../../assets/DR10.jpg";
-import caishenOverview from "../../assets/CS1.jpg";
-import caishenSettings from "../../assets/CS3.jpg";
-import campWide from "../../assets/AC1.jpg";
-import campWorkshop from "../../assets/AC3.jpg";
-import campSkate from "../../assets/AC4.jpg";
-
 /**
  * The projects on the home page, in order, each with its page at
  * /projects/<slug>. Every claim here comes from the project's own code or
  * README, so check there before changing one.
- * `phone` is a second picture shown over the cover.
+ * `phone` is a second picture shown over the cover. Pictures are named as in
+ * common/Photo.js.
  */
 const caseStudies = [
   {
@@ -30,15 +21,11 @@ const caseStudies = [
     view: "https://devo-reflect.vercel.app/",
     source: "https://github.com/zoecabrales/devo-reflect",
     cover: {
-      src: devoReading,
-      width: 2000,
-      height: 1277,
+      name: "DR3",
       alt: "Matthew 1 open in the Devo Reflect reader on a laptop, with highlighted verses",
     },
     phone: {
-      src: devoHome,
-      width: 920,
-      height: 2000,
+      name: "DR6",
       alt: "Devo Reflect home screen on a phone, with the verse of the day",
     },
     problem:
@@ -67,16 +54,12 @@ const caseStudies = [
       "It is live on the web, and the same code builds the iPhone and iPad app. Every push runs type checks, linting, unit tests, database rule tests and a browser test that signs in, reads a chapter and reads it again offline.",
     gallery: [
       {
-        src: devoBook,
-        width: 2000,
-        height: 1859,
+        name: "DR8",
         alt: "Background on the book of Matthew: author, date, setting and key passages",
         caption: "Background for each book opens over the chapter",
       },
       {
-        src: devoCard,
-        width: 2000,
-        height: 2000,
+        name: "DR10",
         alt: "1 Corinthians 13:9 as a dark square image with a personal note",
         caption: "A verse card, ready to share",
       },
@@ -97,9 +80,7 @@ const caseStudies = [
     view: "https://caishen-budget.vercel.app/",
     source: null,
     cover: {
-      src: caishenOverview,
-      width: 2000,
-      height: 1189,
+      name: "CS1",
       alt: "Caishen overview with sample bills: income, amounts to pay, what is left over, and charts of spending by month and category",
     },
     problem:
@@ -128,9 +109,7 @@ const caseStudies = [
       "It is in early access on the web, with layouts for phones, tablets and computers. Unit tests, database rule tests and browser tests cover sign-in, payments, debts and offline use.",
     gallery: [
       {
-        src: caishenSettings,
-        width: 2000,
-        height: 1189,
+        name: "CS3",
         alt: "Caishen settings: account, sign-in, connections, what you share, dark mode and currency",
         caption: "Who you are connected to and what you share sit side by side",
       },
@@ -151,9 +130,7 @@ const caseStudies = [
     view: "https://agent-camp.vercel.app/",
     source: null,
     cover: {
-      src: campWide,
-      width: 2000,
-      height: 1250,
+      name: "AC1",
       alt: "A 3D island campsite with animals at a workshop, campfire, pond and skate park",
     },
     problem:
@@ -178,16 +155,12 @@ const caseStudies = [
       "The demo is public and runs in the browser. I use the private version while I work.",
     gallery: [
       {
-        src: campWorkshop,
-        width: 1600,
-        height: 1000,
+        name: "AC3",
         alt: "Animals at workshop benches and around the campfire",
         caption: "Working sessions at the benches, helpers at the campfire",
       },
       {
-        src: campSkate,
-        width: 1600,
-        height: 1000,
+        name: "AC4",
         alt: "An animal skating a half-pipe beside the pond",
         caption: "Idle sessions find something to do",
       },

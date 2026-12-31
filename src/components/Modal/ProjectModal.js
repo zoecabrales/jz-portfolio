@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import "./ProjectModalStyles.css";
+import Photo from "../common/Photo";
 import { useTheme } from "../../context/ThemeContext";
 
 const ProjectModal = ({ isOpen, onClose, project }) => {
@@ -73,9 +74,11 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
           {/* Main Image Display */}
           <div className="modal-image-main">
             {screenshots && screenshots.length > 0 && (
-              <img
-                src={screenshots[currentImageIndex]}
+              <Photo
+                key={currentImageIndex}
+                name={screenshots[currentImageIndex]}
                 alt={`${title} screenshot ${currentImageIndex + 1}`}
+                sizes="(min-width: 1160px) 1120px, 100vw"
               />
             )}
           </div>
@@ -94,7 +97,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
                   aria-label={`Show ${title} screenshot ${index + 1}`}
                   aria-pressed={index === currentImageIndex}
                 >
-                  <img src={screenshot} alt="" aria-hidden="true" />
+                  <Photo name={screenshot} alt="" aria-hidden="true" sizes="80px" />
                 </button>
               ))}
             </div>

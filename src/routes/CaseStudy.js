@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import Photo from "../components/common/Photo";
 import ProjectCover from "../components/Studio/ProjectCover";
 import StudioLayout from "../components/Studio/StudioLayout";
 import caseStudies from "../components/data/caseStudies";
@@ -44,7 +45,7 @@ const CaseStudy = () => {
         </header>
 
         <div className="studio-wrap">
-          <ProjectCover {...project} />
+          <ProjectCover {...project} large />
           <dl className="facts">
             {Object.entries(project.facts).map(([name, value]) => (
               <div key={name}>
@@ -82,9 +83,18 @@ const CaseStudy = () => {
         </section>
 
         <div className="studio-wrap gallery">
-          {project.gallery.map(({ caption, alt, ...image }) => (
-            <figure key={image.src}>
-              <img {...image} alt={alt} loading="lazy" />
+          {project.gallery.map(({ caption, name, alt }) => (
+            <figure key={name}>
+              <Photo
+                name={name}
+                alt={alt}
+                loading="lazy"
+                sizes={
+                  project.gallery.length > 1
+                    ? "(min-width: 1160px) 550px, (min-width: 641px) 48vw, calc(100vw - 2.5rem)"
+                    : "(min-width: 1160px) 1120px, calc(100vw - 2.5rem)"
+                }
+              />
               <figcaption className="muted">{caption}</figcaption>
             </figure>
           ))}

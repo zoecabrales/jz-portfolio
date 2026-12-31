@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "./WorkCardStyles.css";
+import Photo from "../../common/Photo";
 import ProjectModal from "../../Modal/ProjectModal";
 
 const WorkCard = ({
@@ -40,11 +41,12 @@ const WorkCard = ({
       >
         {previewImage && (
           <div className="project-preview">
-            <img
+            <Photo
               className="project-image"
-              src={previewImage}
+              name={previewImage}
               alt={`${title} preview`}
               loading="lazy"
+              sizes="(min-width: 741px) 600px, calc(100vw - 2.5rem)"
             />
           </div>
         )}
