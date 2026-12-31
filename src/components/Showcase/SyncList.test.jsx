@@ -4,7 +4,7 @@ import SyncList from "./SyncList";
 
 const bill = (name) => screen.getByRole("checkbox", { name });
 const connect = (name) => userEvent.click(screen.getByRole("button", { name }));
-const wait = (ms) => act(() => jest.advanceTimersByTime(ms));
+const wait = (ms) => act(() => vi.advanceTimersByTime(ms));
 /** Long enough for every waiting change. Each answer starts the next request. */
 const finish = () => {
   for (let i = 0; i < 10; i += 1) wait(3000);
@@ -17,10 +17,10 @@ const log = () =>
     .reverse();
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   render(<SyncList />);
 });
-afterEach(() => jest.useRealTimers());
+afterEach(() => vi.useRealTimers());
 
 test("shows a tick at once and saves it afterwards", () => {
   userEvent.click(bill("Rent"));

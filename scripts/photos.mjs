@@ -5,7 +5,7 @@
  *   brew install webp
  *   node scripts/photos.mjs
  *
- * It writes public/photos/<name>-<width>.webp and the list used by Photo.js.
+ * It writes public/photos/<name>-<width>.webp and the list used by Photo.jsx.
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";

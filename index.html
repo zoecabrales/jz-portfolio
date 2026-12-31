@@ -8,14 +8,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#121516" />
-    <meta
-      name="description"
-      content="Jireh Zoe Cabrales is a frontend developer in Cebu, Philippines, building web and mobile apps with React and React Native."
-    />
+    <meta name="description" content="Jireh Zoe Cabrales is a frontend developer in Cebu, Philippines, building web and mobile apps with React and React Native." />
     <link rel="manifest" href="/manifest.json" />
     <script>
       // Sets the colours before anything is drawn, so the page never flashes.
-      // The key and the classes are shared with src/context/ThemeContext.js.
+      // The key and the classes are shared with src/context/ThemeContext.jsx.
       (function () {
         var theme = "dark";
         try {
@@ -37,5 +34,6 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

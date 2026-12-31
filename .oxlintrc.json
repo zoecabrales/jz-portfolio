@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "import", "vitest", "oxc"],
+  "env": { "browser": true, "node": true, "vitest": true },
+  "rules": {
+    "no-undef": "error",
+    "react/exhaustive-deps": "warn",
+    "react/rules-of-hooks": "error",
+
+    // The demos build a table, sliders and a board out of plain elements, and
+    // handle their keys on the element around them.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+
+    // These are for the React Compiler, which this site doesn't use.
+    "react/purity": "off",
+    "react/refs": "off"
+  },
+  "ignorePatterns": ["dist"]
+}

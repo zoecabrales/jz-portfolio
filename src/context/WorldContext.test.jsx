@@ -4,7 +4,7 @@ import { WorldProvider, loadFirstWorld, useWorld } from "./WorldContext";
 const Name = () => <p>{useWorld().world.id}</p>;
 
 afterEach(() => {
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
   localStorage.clear();
 });
 
@@ -17,8 +17,8 @@ test("opens the camp when the browser blocks storage", async () => {
   const blocked = () => {
     throw new Error("Storage is blocked");
   };
-  jest.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
-  jest.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
 
   const firstWorld = await loadFirstWorld();
   render(

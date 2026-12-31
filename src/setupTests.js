@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // The test page has no layout, so these browser features are missing from it.
 // Everything counts as in view, and animations are off.

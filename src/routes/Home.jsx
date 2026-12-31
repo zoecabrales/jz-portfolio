@@ -26,7 +26,7 @@ const THEMES = [
   { id: "dive", title: "An island dive" },
 ];
 
-// The section ids are used by StudioLayout and the redirects in App.js.
+// The section ids are used by StudioLayout and the redirects in App.jsx.
 const Home = () => (
   <StudioLayout title="Jireh Zoe Cabrales | Frontend Developer">
     <section className="studio-wrap intro">

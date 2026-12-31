@@ -5,7 +5,7 @@ import { random } from "../Scenery/random";
 export const WIDTH = 2880;
 export const HEIGHT = 340;
 export const CENTER = WIDTH / 2;
-/** The anchor line. The project trail carries on from here (see Trail.js). */
+/** The anchor line. The project trail carries on from here (see Trail.jsx). */
 export const LINE_X = CENTER + 90;
 export const HORIZON = 112;
 
