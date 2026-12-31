@@ -42,7 +42,7 @@ npm ci
 npm start
 ```
 
-The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`.
+The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`. To run the tests, use `npm test`.
 
 ## Where things are
 
@@ -57,6 +57,6 @@ The site opens at http://localhost:3000. To make the version that goes live, run
 
 ## Releases
 
-[A check](.github/workflows/checks.yml) builds the site for every pull request. Once a change is merged into `main`, Vercel puts it live.
+[A check](.github/workflows/checks.yml) builds the site and runs the tests for every pull request. Once a change is merged into `main`, Vercel puts it live.
 
 Planned work and known problems are in the [issues](https://github.com/zoecabrales/jz-portfolio/issues).

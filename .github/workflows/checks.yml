@@ -1,5 +1,5 @@
 # Runs on every push to main and on pull requests. Each check is its
-# own job, so they run side by side and GitHub shows which one broke: build.
+# own job, so they run side by side and GitHub shows which one broke: build or test.
 # all_checks passes only when every check passed: the one check to require in a branch rule.
 # Vercel deploys every push to main, so this is the check that a push won't break the live site.
 # On GitHub, CI=true makes Create React App fail the build on lint warnings, so it lints too.
@@ -34,9 +34,23 @@ jobs:
       - name: Production build
         run: npm run build
 
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+      - run: npm ci
+      - name: Tests
+        run: npm test
+
   all_checks:
     if: ${{ always() }}
-    needs: [build]
+    needs: [build, test]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
