@@ -91,7 +91,7 @@ const Home = () => (
                 <Link
                   to={`/projects/${project.slug}`}
                   className="text-link"
-                  aria-label={`Read the ${project.title} case study`}
+                  aria-label={`Read case study: ${project.title}`}
                 >
                   Read case study
                 </Link>
@@ -100,7 +100,7 @@ const Home = () => (
                   className="text-link"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${project.title}`}
+                  aria-label={`Open app: ${project.title}`}
                 >
                   Open app
                 </a>

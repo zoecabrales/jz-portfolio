@@ -28,7 +28,7 @@ test("the home page links to every case study", () => {
   open("/");
   caseStudies.forEach(({ slug, title }) =>
     expect(
-      screen.getByRole("link", { name: `Read the ${title} case study` })
+      screen.getByRole("link", { name: `Read case study: ${title}` })
     ).toHaveAttribute("href", `/projects/${slug}`)
   );
 });

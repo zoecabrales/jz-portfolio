@@ -8,6 +8,8 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - Vercel deploys every push to `main`, so a push is a release. Ask before pushing.
 - Check with `npm run build`, `npm run lint` and `CI=true npm test` before committing. The tests (Vitest) sit next to
   the code they cover. The build goes to `dist`.
+- `npm run test:browser` runs `browser-tests/` (Playwright: dragging, and axe on every page) on a fresh build. Needs
+  `npx playwright install` once; GitHub runs it too. A new page goes in the list in `accessibility.spec.js`.
 - Files with JSX end in `.jsx`; Vite can't read it in `.js` files.
 
 ## Code map

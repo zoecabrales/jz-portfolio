@@ -56,7 +56,7 @@ const Showcase = () => (
             className="text-link show-code"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`View the code: ${title}`}
+            aria-label={`View code: ${title}`}
           >
             View code
           </a>
