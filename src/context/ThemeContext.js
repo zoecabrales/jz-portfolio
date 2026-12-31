@@ -12,26 +12,30 @@ export const useTheme = () => {
   return context;
 };
 
-// Not "theme": the old site saved "dark" there for every visitor, chosen or not.
-const STORAGE_KEY = "camp-theme";
+// Holds only a theme the visitor chose. Not "theme" or "camp-theme": older
+// versions saved their default there for everyone.
+const STORAGE_KEY = "color-theme";
 
 export const ThemeProvider = ({ children }) => {
   // The script in public/index.html has already applied the saved theme.
   const [theme, setTheme] = useState(() =>
-    document.body.classList.contains("dark") ? "dark" : "light"
+    document.body.classList.contains("light") ? "light" : "dark"
   );
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, theme);
     document.body.classList.remove("light", "dark");
     document.body.classList.add(theme);
   }, [theme]);
 
   const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
     document.body.classList.add("theme-fade");
-    setTheme((previousTheme) =>
-      previousTheme === "dark" ? "light" : "dark"
-    );
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {
+      // Storage is blocked, so the choice lasts until the page is closed.
+    }
   };
 
   return (
