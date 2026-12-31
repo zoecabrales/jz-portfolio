@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { flushSync } from "react-dom";
 import { FaCampground, FaWater } from "react-icons/fa";
+import { readSetting, saveSetting } from "./storage";
 
 /**
  * A world is the scenery around the content: its scenes, colours and section
@@ -37,7 +38,7 @@ export const loadFirstWorld = async () => {
   const id =
     [
       new URLSearchParams(window.location.search).get("theme"),
-      localStorage.getItem(STORAGE_KEY),
+      readSetting(STORAGE_KEY),
     ].find((name) => WORLD_IDS.includes(name)) ?? WORLD_IDS[0];
   try {
     return await loadWorld(id);
@@ -78,7 +79,7 @@ export const WorldProvider = ({ firstWorld, children }) => {
   useLayoutEffect(() => {
     document.body.classList.remove(...WORLD_IDS);
     document.body.classList.add(world.id);
-    localStorage.setItem(STORAGE_KEY, world.id);
+    saveSetting(STORAGE_KEY, world.id);
     // Worlds differ in height, so stay with the section being read.
     if (place.current && window.scrollY > 0) returnTo(place.current);
     place.current = null;

@@ -3,6 +3,8 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import Home from "./routes/Home";
 import CaseStudy from "./routes/CaseStudy";
+import LoadBoundary from "./components/Studio/LoadBoundary";
+import Loading from "./components/common/Loading";
 
 import "./index.css";
 
@@ -38,9 +40,11 @@ const App = () => {
       <Route
         path="/playground"
         element={
-          <Suspense fallback={null}>
-            <Playground />
-          </Suspense>
+          <LoadBoundary>
+            <Suspense fallback={<Loading>Loading the playground…</Loading>}>
+              <Playground />
+            </Suspense>
+          </LoadBoundary>
         }
       />
       {Object.entries(OLD_PAGES).map(([path, hash]) => (

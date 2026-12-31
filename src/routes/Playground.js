@@ -9,6 +9,7 @@ import {
   useWorld,
 } from "../context/WorldContext";
 import Footer from "../components/Footer/Footer";
+import Loading from "../components/common/Loading";
 import AboutContent from "../components/About/AboutContent";
 import Experience from "../components/Experience/Experience";
 import Form from "../components/Form/Form";
@@ -80,12 +81,12 @@ const Playground = () => {
     };
   }, []);
 
+  if (!firstWorld) return <Loading>Loading the playground…</Loading>;
+
   return (
-    firstWorld && (
-      <WorldProvider firstWorld={firstWorld}>
-        <ThemedPage />
-      </WorldProvider>
-    )
+    <WorldProvider firstWorld={firstWorld}>
+      <ThemedPage />
+    </WorldProvider>
   );
 };
 

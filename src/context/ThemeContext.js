@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { saveSetting } from './storage';
 
 // Create the Theme Context
 const ThemeContext = createContext();
@@ -31,11 +32,7 @@ export const ThemeProvider = ({ children }) => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     document.body.classList.add("theme-fade");
     setTheme(nextTheme);
-    try {
-      localStorage.setItem(STORAGE_KEY, nextTheme);
-    } catch {
-      // Storage is blocked, so the choice lasts until the page is closed.
-    }
+    saveSetting(STORAGE_KEY, nextTheme);
   };
 
   return (

@@ -124,6 +124,19 @@ body.dark {
   color: var(--accent-text);
 }
 
+.page-loading {
+  padding: 30vh 1.25rem;
+  color: var(--text-secondary);
+  text-align: center;
+  animation: appear 0.2s 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 .text-link {
   text-decoration: underline;
   text-decoration-color: var(--border-color);
