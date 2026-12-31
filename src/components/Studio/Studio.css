@@ -427,7 +427,11 @@ article .studio-section {
 @media (min-width: 641px) {
   .skills,
   .themes,
-  .facts,
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* On its own, because browsers without :has() skip the whole rule. */
   .gallery:not(:has(figure:only-child)) {
     grid-template-columns: 1fr 1fr;
   }

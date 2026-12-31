@@ -1,4 +1,4 @@
-// Pictures are named as in common/Photo.js.
+// Pictures are named as in common/Photo.jsx.
 const WorkCardData = [
   {
     cover: "DR1",

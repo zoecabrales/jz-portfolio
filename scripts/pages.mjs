@@ -4,20 +4,11 @@
  * and picture. The page content is still drawn by React.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { registerHooks } from "node:module";
+import caseStudies from "../src/components/data/caseStudies.js";
 
 const SITE = "https://jz-portfolio-ebon.vercel.app";
 const NAME = "Jireh Zoe Cabrales";
-const BUILD = new URL("../build/", import.meta.url);
-
-// package.json doesn't say so, but the project list is a module.
-registerHooks({
-  load: (url, context, nextLoad) =>
-    nextLoad(url, { ...context, format: "module" }),
-});
-const { default: caseStudies } = await import(
-  "../src/components/data/caseStudies.js"
-);
+const BUILD = new URL("../dist/", import.meta.url);
 
 const template = readFileSync(new URL("index.html", BUILD), "utf8");
 const [, homeTitle] = template.match(/<title>(.*?)<\/title>/);

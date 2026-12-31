@@ -6,7 +6,7 @@ import { routes } from "../vercel.json";
 import caseStudies from "./components/data/caseStudies";
 
 // Its scenery is not needed to check the addresses.
-jest.mock("./routes/Playground", () => () => <h1>Playground</h1>);
+vi.mock("./routes/Playground", () => ({ default: () => <h1>Playground</h1> }));
 
 const Address = () => {
   const { pathname, search, hash } = useLocation();
@@ -52,8 +52,7 @@ test.each([
   open(from);
   expect(address()).toBe(to);
   // The section it points to has to exist.
-  const id = to.split("#")[1];
-  if (id) expect(document.getElementById(id)).toBeInTheDocument();
+  expect(document.getElementById(to.split("#")[1])).toBeInTheDocument();
 });
 
 test("the live site redirects the same old addresses", () => {

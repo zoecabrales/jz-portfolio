@@ -1,33 +1,35 @@
 # JZ DevHub portfolio (zoe-portfolio)
 
-The live portfolio, https://jz-portfolio-ebon.vercel.app (Create React App, react-router).
+The live portfolio, https://jz-portfolio-ebon.vercel.app (Vite, react-router).
 The GitHub repo is `zoecabrales/jz-portfolio`.
 
 ## Publishing
 
 - Vercel deploys every push to `main`, so a push is a release. Ask before pushing.
-- Check with `npm run build` and `CI=true npm test` before committing. The tests sit next to the code they cover.
+- Check with `npm run build`, `npm run lint` and `CI=true npm test` before committing. The tests (Vitest) sit next to
+  the code they cover. The build goes to `dist`.
+- Files with JSX end in `.jsx`; Vite can't read it in `.js` files.
 
 ## Code map
 
-- `vercel.json`: redirects old addresses, and gives unknown ones a real 404 instead of the home page, which is
-  Vercel's default for Create React App. The 404 page is made by `scripts/pages.mjs` and drawn by
-  `src/routes/NotFound.js`, so a new route needs its own page in `scripts/pages.mjs`, or opening it directly gives a 404.
-- `src/App.js`: the routes, and redirects from old addresses (`/?theme=dive` goes to the playground).
-- Main site: `src/routes/Home.js` and `src/routes/CaseStudy.js` (`/projects/<slug>`), with
+- `vercel.json`: redirects old addresses, gives unknown ones a real 404, and lets browsers keep the files in
+  `/assets`, whose names change with their content. The 404 page is made by `scripts/pages.mjs` and drawn by
+  `src/routes/NotFound.jsx`, so a new route needs its own page in `scripts/pages.mjs`, or opening it directly gives a 404.
+- `src/App.jsx`: the routes, and redirects from old addresses (`/?theme=dive` goes to the playground).
+- Main site: `src/routes/Home.jsx` and `src/routes/CaseStudy.jsx` (`/projects/<slug>`), with
   `src/components/Studio/` for the header, footer and styles (all under `body.studio`).
 - `src/components/Showcase/`: "Try the details" on the home page: a virtualised table, an offline save queue, a drag-and-drop
   board and a zoomable chart, without extra libraries. Each has a "View code" link to its file on `main`.
 - `src/components/data/caseStudies.js`: the projects on the home page and their case studies.
-- `src/components/common/Photo.js`: shows every picture. After adding or changing one in `src/assets`, run
+- `src/components/common/Photo.jsx`: shows every picture. After adding or changing one in `src/assets`, run
   `node scripts/photos.mjs` to make its smaller copies in `public/photos`.
 - `scripts/pages.mjs`: runs after the build and gives each page its own title, description and link preview,
   plus the sitemap. A new project needs a 1200 x 630 picture in `public/previews/<slug>.jpg`, or the build stops.
-- Playground (`/playground`): `src/routes/Playground.js`, the same portfolio as illustrated
+- Playground (`/playground`): `src/routes/Playground.jsx`, the same portfolio as illustrated
   scrolling themes, downloaded only when opened. Everything below down to `LiveDemo` belongs to it.
-- `src/components/Navbar/Navbar.js`: the playground's menu, matched to its section ids.
+- `src/components/Navbar/Navbar.jsx`: the playground's menu, matched to its section ids.
 - `src/components/data/WorkCardData.js`: the playground's project cards (`MobileCardData.js` is hidden for now).
-- Themes ("worlds"): `src/context/WorldContext.js` lists them, loads one at a time, and reads
+- Themes ("worlds"): `src/context/WorldContext.jsx` lists them, loads one at a time, and reads
   `?theme=camp` or `?theme=dive`. Each is a folder whose `index.js` gives its scenes and section
   classes: `src/components/Camp/` (a day at the camp, the default, fields explained there) and
   `src/components/Dive/` (an island dive, going deeper with each section).

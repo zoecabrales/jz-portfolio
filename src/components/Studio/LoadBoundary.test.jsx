@@ -4,13 +4,13 @@ import { MemoryRouter } from "react-router-dom";
 import App from "../../App";
 import { ThemeProvider } from "../../context/ThemeContext";
 
-jest.mock("../../routes/Playground", () => {
+vi.mock("../../routes/Playground", () => {
   throw new Error("Loading chunk failed");
 });
 
 test("a page that can't be downloaded offers a way on", async () => {
   // React reports the error it caught.
-  jest.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
   render(
     <ThemeProvider>
       <MemoryRouter initialEntries={["/playground"]}>

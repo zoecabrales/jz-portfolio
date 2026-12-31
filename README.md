@@ -6,7 +6,7 @@ My portfolio as a frontend developer, with case studies of three apps I built an
 
 [![The home page, with an introduction, a portrait and links to my resume and email](docs/home.jpg)](https://jz-portfolio-ebon.vercel.app)
 
-Built with React 18, React Router and plain CSS, and hosted on Vercel.
+Built with React 18, React Router, Vite and plain CSS, and hosted on Vercel.
 
 ## Worth a look
 
@@ -16,10 +16,10 @@ Built with React 18, React Router and plain CSS, and hosted on Vercel.
 
 | Demo | How it works |
 |---|---|
-| [A table with 50,000 rows](src/components/Showcase/BigTable.js) | Keeps only about 20 rows on the page and swaps them as you scroll. Each column is sorted once and remembered. |
-| [Instant saves on a bad connection](src/components/Showcase/SyncList.js) | Shows a change at once, saves in order, retries with longer waits, and undoes what the server refuses. The server is simulated. |
-| [A drag-and-drop board](src/components/Showcase/Board.js) | Works with a mouse, touch or keyboard. Every move goes through one function. |
-| [A chart you can zoom](src/components/Showcase/RangeChart.js) | SVG with hand-written scales, a draggable range and keyboard control. |
+| [A table with 50,000 rows](src/components/Showcase/BigTable.jsx) | Keeps only about 20 rows on the page and swaps them as you scroll. Each column is sorted once and remembered. |
+| [Instant saves on a bad connection](src/components/Showcase/SyncList.jsx) | Shows a change at once, saves in order, retries with longer waits, and undoes what the server refuses. The server is simulated. |
+| [A drag-and-drop board](src/components/Showcase/Board.jsx) | Works with a mouse, touch or keyboard. Every move goes through one function. |
+| [A chart you can zoom](src/components/Showcase/RangeChart.jsx) | SVG with hand-written scales, a draggable range and keyboard control. |
 
 [![The table and the save queue side by side](docs/demos.jpg)](https://jz-portfolio-ebon.vercel.app/#components)
 
@@ -42,7 +42,7 @@ npm ci
 npm start
 ```
 
-The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`. To run the tests, use `npm test`.
+The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`. To run the tests, use `npm test`, and to look for mistakes in the code, `npm run lint`.
 
 ## Where things are
 
@@ -57,6 +57,6 @@ The site opens at http://localhost:3000. To make the version that goes live, run
 
 ## Releases
 
-[A check](.github/workflows/checks.yml) builds the site and runs the tests for every pull request. Once a change is merged into `main`, Vercel puts it live.
+[A check](.github/workflows/checks.yml) builds the site, lints the code and runs the tests for every pull request. Once a change is merged into `main`, Vercel puts it live.
 
 Planned work and known problems are in the [issues](https://github.com/zoecabrales/jz-portfolio/issues).

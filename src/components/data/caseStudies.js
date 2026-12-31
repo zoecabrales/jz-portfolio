@@ -3,7 +3,7 @@
  * /projects/<slug>. Every claim here comes from the project's own code or
  * README, so check there before changing one.
  * `phone` is a second picture shown over the cover. Pictures are named as in
- * common/Photo.js.
+ * common/Photo.jsx.
  */
 const caseStudies = [
   {
