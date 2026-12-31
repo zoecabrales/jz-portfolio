@@ -1,4 +1,21 @@
+// The current job first, then the most recent.
 const ExpCardData = [
+  {
+    company: "Fay Financial",
+    project: "Applications Development",
+    role: "ServiceNow Admin/Developer",
+    contract: "Full-time",
+    dates: "Dec 2022 – Present",
+    duties: [
+      "ITSM Module",
+      "Flow Designer automations",
+      "Client/Server-side scripting",
+      "Employee Center Portal",
+      "ACLs & Roles",
+      "Catalog Item Creation",
+      "Integration hub with Spokes (Jira, Slack)",
+    ],
+  },
   {
     company: "MyUse",
     project: "Fashion & Travel App",
@@ -17,22 +34,6 @@ const ExpCardData = [
     ],
   },
   {
-    company: "Fay Financial",
-    project: "Applications Development",
-    role: "ServiceNow Admin/Developer",
-    contract: "Full-time",
-    dates: "Dec 2022 – Present",
-    duties: [
-      "ITSM Module",
-      "Flow Designer automations",
-      "Client/Server-side scripting",
-      "Employee Center Portal",
-      "ACLs & Roles",
-      "Catalog Item Creation",
-      "Integration hub with Spokes (Jira, Slack)",
-    ],
-  },
-  {
     company: "SDH Immigration Services",
     project: "PollenLov",
     role: "React Native Developer",
@@ -44,7 +45,7 @@ const ExpCardData = [
       "Firebase Auth and Validation",
       "Firestore",
       "Redux",
-      "Javascript",
+      "JavaScript",
       "Node Modules",
     ],
   },
@@ -56,7 +57,7 @@ const ExpCardData = [
     dates: "Oct 2021 – May 2022",
     duties: [
       "Code refactoring",
-      "Test flight deployment",
+      "TestFlight deployment",
       "React Native CLI",
       "Push Notifications",
       "Scrum Methodology",
