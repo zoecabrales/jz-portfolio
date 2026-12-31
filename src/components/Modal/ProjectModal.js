@@ -18,6 +18,8 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
 
     // Find the navbar element
     const navbar = document.querySelector(".header");
+    // Read before the body is fixed, which resets it to 0.
+    const scrollY = window.scrollY;
 
     if (isOpen) {
       document.addEventListener("keydown", handleEscKey);
@@ -25,7 +27,7 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
       document.body.style.overflow = "hidden";
       document.body.style.position = "fixed";
       document.body.style.width = "100%";
-      document.body.style.top = `-${window.scrollY}px`;
+      document.body.style.top = `-${scrollY}px`;
 
       // Hide the navbar when modal is open
       if (navbar) {
@@ -36,12 +38,11 @@ const ProjectModal = ({ isOpen, onClose, project }) => {
     return () => {
       document.removeEventListener("keydown", handleEscKey);
       if (isOpen) {
-        const scrollY = document.body.style.top;
         document.body.style.overflow = "";
         document.body.style.position = "";
         document.body.style.width = "";
         document.body.style.top = "";
-        window.scrollTo(0, parseInt(scrollY || "0") * -1);
+        window.scrollTo({ top: scrollY, behavior: "instant" });
 
         // Show the navbar again when modal is closed
         if (navbar) {

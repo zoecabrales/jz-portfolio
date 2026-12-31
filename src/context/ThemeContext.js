@@ -16,12 +16,10 @@ export const useTheme = () => {
 const STORAGE_KEY = "camp-theme";
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    return savedTheme === "light" || savedTheme === "dark"
-      ? savedTheme
-      : "light";
-  });
+  // The script in public/index.html has already applied the saved theme.
+  const [theme, setTheme] = useState(() =>
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, theme);
@@ -29,10 +27,12 @@ export const ThemeProvider = ({ children }) => {
     document.body.classList.add(theme);
   }, [theme]);
 
-  const toggleTheme = () =>
+  const toggleTheme = () => {
+    document.body.classList.add("theme-fade");
     setTheme((previousTheme) =>
       previousTheme === "dark" ? "light" : "dark"
     );
+  };
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

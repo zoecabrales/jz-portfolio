@@ -26,6 +26,25 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+    <script>
+      // Sets the colours before anything is drawn, so the page never flashes.
+      // The key and the classes are shared with src/context/ThemeContext.js.
+      (function () {
+        var theme = "light";
+        try {
+          if (localStorage.getItem("camp-theme") === "dark") theme = "dark";
+        } catch (error) {
+          // Storage is blocked, so there is no saved choice.
+        }
+        // A script inside the body can run one frame too late. An observer
+        // always runs before the browser draws.
+        new MutationObserver(function (changes, observer) {
+          if (!document.body) return;
+          observer.disconnect();
+          document.body.classList.add(theme);
+        }).observe(document.documentElement, { childList: true });
+      })();
+    </script>
     <title>Jireh Zoe Cabrales | Frontend Developer</title>
   </head>
   <body>

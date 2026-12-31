@@ -48,6 +48,10 @@ body {
   background: var(--page-bg);
   color: var(--text-primary);
   line-height: 1.6;
+}
+
+/* Added with the first use of the theme button, so loading a page never fades. */
+body.theme-fade {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -138,7 +142,7 @@ body.dark {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body,
+  body.theme-fade,
   .btn,
   .text-link {
     transition: none;
