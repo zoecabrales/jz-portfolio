@@ -6,7 +6,7 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 ## Publishing
 
 - Vercel deploys every push to `main`, so a push is a release. Ask before pushing.
-- Check with `npm run build` before committing.
+- Check with `npm run build` and `CI=true npm test` before committing. The tests sit next to the code they cover.
 
 ## Code map
 
