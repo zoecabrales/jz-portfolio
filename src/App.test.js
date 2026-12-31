@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import App from "./App";
 import { ThemeProvider } from "./context/ThemeContext";
+import { routes } from "../vercel.json";
 import caseStudies from "./components/data/caseStudies";
 
 // Its scenery is not needed to check the addresses.
@@ -47,14 +48,31 @@ test.each([
   ["/about", "/#about"],
   ["/certifications", "/#certifications"],
   ["/contact", "/#contact"],
-  ["/projects/unknown", "/#projects"],
-  ["/unknown", "/"],
 ])("%s leads to %s", (from, to) => {
   open(from);
   expect(address()).toBe(to);
   // The section it points to has to exist.
   const id = to.split("#")[1];
   if (id) expect(document.getElementById(id)).toBeInTheDocument();
+});
+
+test("the live site redirects the same old addresses", () => {
+  const redirects = routes.filter(({ status }) => status === 308);
+  redirects.forEach(({ src, headers }) => {
+    const { unmount } = open(src.replace("/?", ""));
+    expect(address()).toBe(headers.Location);
+    unmount();
+  });
+  expect(redirects).toHaveLength(5);
+});
+
+test.each(["/unknown", "/projects/unknown"])("%s is not found", (path) => {
+  open(path);
+  expect(
+    screen.getByRole("heading", { level: 1, name: "Page not found" })
+  ).toBeInTheDocument();
+  expect(document.title).toBe("Page not found | Jireh Zoe Cabrales");
+  expect(address()).toBe(path);
 });
 
 test.each(["camp", "dive"])("/?theme=%s opens the playground", async (theme) => {

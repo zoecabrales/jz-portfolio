@@ -1,14 +1,15 @@
 import React from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Photo from "../components/common/Photo";
 import ProjectCover from "../components/Studio/ProjectCover";
 import StudioLayout from "../components/Studio/StudioLayout";
 import caseStudies from "../components/data/caseStudies";
+import NotFound from "./NotFound";
 
 const CaseStudy = () => {
   const { slug } = useParams();
   const index = caseStudies.findIndex((project) => project.slug === slug);
-  if (index < 0) return <Navigate to="/#projects" replace />;
+  if (index < 0) return <NotFound />;
 
   const project = caseStudies[index];
   const next = caseStudies[(index + 1) % caseStudies.length];

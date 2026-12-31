@@ -3,12 +3,14 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom";
 
 import Home from "./routes/Home";
 import CaseStudy from "./routes/CaseStudy";
+import NotFound from "./routes/NotFound";
 import LoadBoundary from "./components/Studio/LoadBoundary";
 import Loading from "./components/common/Loading";
 
 import "./index.css";
 
 // Pages from before the site became one page, so old links keep working.
+// On the live site, the same list in vercel.json gets to them first.
 const OLD_PAGES = {
   "/project": "#projects",
   "/work": "#experience",
@@ -60,7 +62,7 @@ const App = () => {
           }
         />
       ))}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 };

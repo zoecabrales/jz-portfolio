@@ -1,25 +1,18 @@
 {
-  "short_name": "JZ DevHub",
+  "short_name": "Jireh Zoe",
   "name": "Jireh Zoe Cabrales | Frontend Developer",
   "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
-    },
-    {
-      "src": "logo192.png",
+      "src": "/icon-512.png",
       "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "logo512.png",
-      "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#0d0f12",
-  "background_color": "#0d0f12"
+  "theme_color": "#121516",
+  "background_color": "#121516"
 }
