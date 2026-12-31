@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "/project/?", "status": 308, "headers": { "Location": "/#projects" } },
+    { "src": "/work/?", "status": 308, "headers": { "Location": "/#experience" } },
+    { "src": "/about/?", "status": 308, "headers": { "Location": "/#about" } },
+    { "src": "/certifications/?", "status": 308, "headers": { "Location": "/#certifications" } },
+    { "src": "/contact/?", "status": 308, "headers": { "Location": "/#contact" } },
+    { "handle": "filesystem" },
+    { "src": "/.*", "status": 404, "dest": "/404.html" }
+  ]
+}

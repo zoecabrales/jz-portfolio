@@ -96,6 +96,16 @@ for (const page of pages) {
   );
 }
 
+// Vercel sends this file, with status 404, for any address without a page.
+writeFileSync(
+  new URL("404.html", BUILD),
+  bare.replace(
+    "</head>",
+    () =>
+      `<title>Page not found | ${NAME}</title><meta name="robots" content="noindex"></head>`
+  )
+);
+
 writeFileSync(
   new URL("sitemap.xml", BUILD),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -105,4 +115,4 @@ ${pages.map(({ path }) => `  <url><loc>${SITE + path}</loc></url>`).join("\n")}
 `
 );
 
-console.log(`Wrote ${pages.length} pages and the sitemap.`);
+console.log(`Wrote ${pages.length} pages, 404.html and the sitemap.`);

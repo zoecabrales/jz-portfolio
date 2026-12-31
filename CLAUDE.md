@@ -10,6 +10,9 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 
 ## Code map
 
+- `vercel.json`: redirects old addresses, and gives unknown ones a real 404 instead of the home page, which is
+  Vercel's default for Create React App. The 404 page is made by `scripts/pages.mjs` and drawn by
+  `src/routes/NotFound.js`, so a new route needs its own page in `scripts/pages.mjs`, or opening it directly gives a 404.
 - `src/App.js`: the routes, and redirects from old addresses (`/?theme=dive` goes to the playground).
 - Main site: `src/routes/Home.js` and `src/routes/CaseStudy.js` (`/projects/<slug>`), with
   `src/components/Studio/` for the header, footer and styles (all under `body.studio`).
