@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Jireh Zoe Cabrales: portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My portfolio as a frontend developer, with case studies of three apps I built and a set of working interface demos.
 
-## Available Scripts
+**[Visit the site](https://jz-portfolio-ebon.vercel.app)**
 
-In the project directory, you can run:
+[![The home page, with an introduction, a portrait and links to my resume and email](docs/home.jpg)](https://jz-portfolio-ebon.vercel.app)
 
-### `npm start`
+Built with React 18, React Router and plain CSS, and hosted on Vercel.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Worth a look
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Interface demos
 
-### `npm test`
+[Try them on the site.](https://jz-portfolio-ebon.vercel.app/#components) They are written from scratch, without table, drag-and-drop or chart libraries.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Demo | How it works |
+|---|---|
+| [A table with 50,000 rows](src/components/Showcase/BigTable.js) | Keeps only about 20 rows on the page and swaps them as you scroll. Each column is sorted once and remembered. |
+| [Instant saves on a bad connection](src/components/Showcase/SyncList.js) | Shows a change at once, saves in order, retries with longer waits, and undoes what the server refuses. The server is simulated. |
+| [A drag-and-drop board](src/components/Showcase/Board.js) | Works with a mouse, touch or keyboard. Every move goes through one function. |
+| [A chart you can zoom](src/components/Showcase/RangeChart.js) | SVG with hand-written scales, a draggable range and keyboard control. |
 
-### `npm run build`
+[![The table and the save queue side by side](docs/demos.jpg)](https://jz-portfolio-ebon.vercel.app/#components)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Playground
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+[The same portfolio as two illustrated, scrolling worlds](https://jz-portfolio-ebon.vercel.app/playground): [a day at the camp](src/components/Camp) and [an island dive](src/components/Dive). The scenery is CSS and SVG, and is only downloaded when someone opens it.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Link previews
 
-### `npm run eject`
+[A small script](scripts/pages.mjs) runs after the build and gives each page its own HTML file with a title, description and picture, because many preview tools don't run JavaScript.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Run it on your computer
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+You need [Node.js](https://nodejs.org) 26.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+git clone https://github.com/zoecabrales/jz-portfolio.git
+cd jz-portfolio
+npm ci
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`.
 
-## Learn More
+## Where things are
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Folder or file | What it holds |
+|---|---|
+| `src/routes` | The home page, case studies and playground |
+| `src/components/Showcase` | The interface demos |
+| `src/components/Studio` | The header, footer and styles of the main site |
+| `src/components/Camp`, `src/components/Dive` | The two playground worlds |
+| `src/components/data` | The text: projects, jobs, certificates and links |
+| `scripts/pages.mjs` | Link previews and the sitemap |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Releases
 
-### Code Splitting
+[A check](.github/workflows/checks.yml) builds the site for every pull request. Once a change is merged into `main`, Vercel puts it live.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Planned work and known problems are in the [issues](https://github.com/zoecabrales/jz-portfolio/issues).
