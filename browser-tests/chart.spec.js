@@ -24,7 +24,7 @@ test("dragging an edge changes one end of the range", async ({ page }) => {
 
 test("an edge stops 14 days from the other one", async ({ page }) => {
   await startDrag(page, page.getByRole("slider", { name: "First day shown" }), {
-    by: 600,
+    by: 300,
   });
   await page.mouse.up();
   expect(await range(page)).toEqual([351, 364]);
