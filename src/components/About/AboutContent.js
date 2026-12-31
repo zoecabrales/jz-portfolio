@@ -25,7 +25,7 @@ const AboutContent = () => {
         <div>
           <h2 className="section-heading">About</h2>
           <p className="section-intro">
-            I’m a software developer with 3+ years of experience. I enjoy
+            I’m a frontend developer with 3+ years of experience. I enjoy
             discussing new project ideas and design challenges.
           </p>
           <h3 className="about-subheading">What I work with</h3>

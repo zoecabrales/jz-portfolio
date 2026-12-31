@@ -26,7 +26,7 @@ const HeroImg = () => {
             Hi, I’m Jireh. <span>I build web and mobile apps.</span>
           </h1>
           <p className="hero-description">
-            Software developer in Cebu, Philippines, working with React, React
+            Frontend developer in Cebu, Philippines, working with React, React
             Native, Firebase and ServiceNow.
           </p>
           <div className="hero-actions">

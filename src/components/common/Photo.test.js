@@ -33,6 +33,6 @@ test("offers the browser several widths", () => {
   expect(image).toHaveAttribute("sizes", "50vw");
   expect(image).toHaveAttribute(
     "srcset",
-    "/photos/CS4-160.webp 160w, /photos/CS4-320.webp 320w, /photos/CS4-440.webp 440w"
+    "/photos/CS4-160.webp 160w, /photos/CS4-320.webp 320w, /photos/CS4-480.webp 480w, /photos/CS4-720.webp 720w, /photos/CS4-880.webp 880w"
   );
 });
