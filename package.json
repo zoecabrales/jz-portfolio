@@ -17,9 +17,12 @@
     "build": "vite build && node scripts/pages.mjs",
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings",
-    "test": "vitest"
+    "test": "vitest",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

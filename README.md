@@ -44,6 +44,8 @@ npm start
 
 The site opens at http://localhost:3000. To make the version that goes live, run `npm run build`. To run the tests, use `npm test`, and to look for mistakes in the code, `npm run lint`.
 
+The browser tests drag things around and check accessibility in Chromium, Firefox and WebKit (Safari's engine). Run `npx playwright install` once to get the browsers, then `npm run test:browser`.
+
 ## Where things are
 
 | Folder or file | What it holds |
@@ -53,10 +55,11 @@ The site opens at http://localhost:3000. To make the version that goes live, run
 | `src/components/Studio` | The header, footer and styles of the main site |
 | `src/components/Camp`, `src/components/Dive` | The two playground worlds |
 | `src/components/data` | The text: projects, jobs, certificates and links |
+| `browser-tests` | Tests for dragging and accessibility in real browsers |
 | `scripts/pages.mjs` | Link previews and the sitemap |
 
 ## Releases
 
-[A check](.github/workflows/checks.yml) builds the site, lints the code and runs the tests for every pull request. Once a change is merged into `main`, Vercel puts it live.
+[A check](.github/workflows/checks.yml) builds the site, lints the code and runs the tests, also in real browsers, for every pull request. Once a change is merged into `main`, Vercel puts it live.
 
 Planned work and known problems are in the [issues](https://github.com/zoecabrales/jz-portfolio/issues).
