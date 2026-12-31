@@ -10,13 +10,10 @@ const SITE = "https://jz-portfolio-ebon.vercel.app";
 const NAME = "Jireh Zoe Cabrales";
 const BUILD = new URL("../build/", import.meta.url);
 
-// The project list is a module that imports its screenshots. Node can't read
-// pictures, and the text is all this script needs.
+// package.json doesn't say so, but the project list is a module.
 registerHooks({
   load: (url, context, nextLoad) =>
-    url.endsWith(".jpg")
-      ? { format: "module", source: "export default ''", shortCircuit: true }
-      : nextLoad(url, { ...context, format: "module" }),
+    nextLoad(url, { ...context, format: "module" }),
 });
 const { default: caseStudies } = await import(
   "../src/components/data/caseStudies.js"

@@ -16,6 +16,8 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - `src/components/Showcase/`: "Try the details" on the home page: a virtualised table, an offline save queue, a drag-and-drop
   board and a zoomable chart, without extra libraries. Each has a "View code" link to its file on `main`.
 - `src/components/data/caseStudies.js`: the projects on the home page and their case studies.
+- `src/components/common/Photo.js`: shows every picture. After adding or changing one in `src/assets`, run
+  `node scripts/photos.mjs` to make its smaller copies in `public/photos`.
 - `scripts/pages.mjs`: runs after the build and gives each page its own title, description and link preview,
   plus the sitemap. A new project needs a 1200 x 630 picture in `public/previews/<slug>.jpg`, or the build stops.
 - Playground (`/playground`): `src/routes/Playground.js`, the same portfolio as illustrated

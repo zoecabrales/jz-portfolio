@@ -2,7 +2,7 @@ import "./HeroImgStyles.css";
 
 import React, { useRef } from "react";
 import { Link } from "react-router-dom";
-import Avatar from "../../assets/avatar.jpg";
+import Photo from "../common/Photo";
 import { RESUME_URL } from "../data/links";
 import { useWorld } from "../../context/WorldContext";
 import useScrollProgress from "../../hooks/useScrollProgress";
@@ -46,12 +46,11 @@ const HeroImg = () => {
             </a>
           </div>
         </div>
-        <img
+        <Photo
+          name="avatar"
           className="hero-portrait"
-          src={Avatar}
           alt="Portrait of Jireh"
-          width="800"
-          height="800"
+          sizes="(min-width: 741px) 375px, 120px"
         />
       </div>
     </section>

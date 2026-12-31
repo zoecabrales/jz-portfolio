@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import preview from "../../assets/agent-camp.jpg";
+import Photo from "../common/Photo";
 import { useWorld } from "../../context/WorldContext";
 import "./LiveDemo.css";
 
@@ -77,9 +77,11 @@ const LiveDemo = () => {
             />
           )}
           {!(wide && ready) && (
-            <img
-              src={preview}
+            <Photo
+              name="agent-camp"
               alt="3D forest campsite with animals working, resting and waiting"
+              loading="lazy"
+              sizes="(min-width: 1160px) 1120px, calc(100vw - 2.5rem)"
             />
           )}
           {/* Until clicked, scrolling moves the page and not the camera. */}

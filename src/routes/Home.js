@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import Showcase from "../components/Showcase/Showcase";
+import Photo from "../components/common/Photo";
 import ProjectCover from "../components/Studio/ProjectCover";
 import StudioLayout from "../components/Studio/StudioLayout";
 import CertData from "../components/data/CertData";
@@ -12,9 +13,6 @@ import {
   RESUME_URL,
   SOCIAL_LINKS,
 } from "../components/data/links";
-import avatar from "../assets/avatar.jpg";
-import campTheme from "../assets/playground-camp.jpg";
-import diveTheme from "../assets/playground-dive.jpg";
 
 const SKILLS = {
   Frontend: "React, React Native, Expo, TypeScript, JavaScript, HTML, CSS",
@@ -24,8 +22,8 @@ const SKILLS = {
 };
 
 const THEMES = [
-  { id: "camp", title: "A day at the camp", src: campTheme },
-  { id: "dive", title: "An island dive", src: diveTheme },
+  { id: "camp", title: "A day at the camp" },
+  { id: "dive", title: "An island dive" },
 ];
 
 // The section ids are used by StudioLayout and the redirects in App.js.
@@ -53,7 +51,11 @@ const Home = () => (
         </div>
       </div>
       <div className="intro-card">
-        <img src={avatar} alt="Portrait of Jireh" width="800" height="800" />
+        <Photo
+          name="avatar"
+          alt="Portrait of Jireh"
+          sizes="(min-width: 900px) 200px, 72px"
+        />
         <p>
           Cebu, Philippines
           <br />
@@ -73,7 +75,7 @@ const Home = () => (
               tabIndex={-1}
               aria-hidden="true"
             >
-              <ProjectCover {...project} lazy />
+              <ProjectCover {...project} />
             </Link>
             <div className="project-text">
               <h3>
@@ -178,10 +180,15 @@ const Home = () => (
         </p>
       </div>
       <ul className="themes">
-        {THEMES.map(({ id, title, src }) => (
+        {THEMES.map(({ id, title }) => (
           <li key={id}>
             <Link to={`/playground?theme=${id}`}>
-              <img src={src} alt="" width="1280" height="800" loading="lazy" />
+              <Photo
+                name={`playground-${id}`}
+                alt=""
+                loading="lazy"
+                sizes="(min-width: 900px) 370px, (min-width: 641px) 48vw, calc(100vw - 2.5rem)"
+              />
               <span className="text-link">{title}</span>
             </Link>
           </li>
