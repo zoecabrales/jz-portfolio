@@ -22,3 +22,11 @@ window.matchMedia = (query) => ({
   addEventListener() {},
   removeEventListener() {},
 });
+
+window.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+window.HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+  this.dispatchEvent(new Event("close"));
+};

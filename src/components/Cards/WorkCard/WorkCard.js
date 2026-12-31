@@ -98,19 +98,19 @@ const WorkCard = ({
         </div>
       </article>
 
-      {/* Project Modal */}
-      <ProjectModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        project={{
-          title,
-          text,
-          tools,
-          screenshots: projectScreenshots,
-          view: viewUrl,
-          source: sourceUrl,
-        }}
-      />
+      {isModalOpen && (
+        <ProjectModal
+          onClose={() => setIsModalOpen(false)}
+          project={{
+            title,
+            text,
+            tools,
+            screenshots: projectScreenshots,
+            view: viewUrl,
+            source: sourceUrl,
+          }}
+        />
+      )}
     </>
   );
 };
