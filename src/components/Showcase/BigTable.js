@@ -96,8 +96,11 @@ const BigTable = () => {
     setActive(row);
     const box = scrollRef.current;
     if (row * ROW < box.scrollTop) box.scrollTop = row * ROW;
-    else if ((row + 1) * ROW > box.scrollTop + box.clientHeight)
-      box.scrollTop = (row + 1) * ROW - box.clientHeight;
+    else {
+      const height = box.clientHeight - ROW; // Without the headings.
+      if ((row + 1) * ROW > box.scrollTop + height)
+        box.scrollTop = (row + 1) * ROW - height;
+    }
   };
 
   const from = Math.max(0, first - SPARE);
@@ -117,14 +120,20 @@ const BigTable = () => {
           toTop();
         }}
       />
+      {/* The grid itself scrolls, so it is the only thing to focus. */}
       <div
+        ref={scrollRef}
         className="big-table"
+        style={{ height: VIEW + ROW }}
         role="grid"
         tabIndex={0}
         aria-label="Orders"
         aria-rowcount={rows.length + 1}
         aria-activedescendant={activeShown ? `order-${active}` : undefined}
         onKeyDown={onKeyDown}
+        onScroll={(event) =>
+          setFirst(Math.floor(event.currentTarget.scrollTop / ROW))
+        }
       >
         <div className="big-row big-head" role="row" aria-rowindex={1}>
           {COLUMNS.map(({ key, label }) => {
@@ -149,16 +158,7 @@ const BigTable = () => {
             );
           })}
         </div>
-        <div
-          ref={scrollRef}
-          className="big-scroll"
-          role="rowgroup"
-          tabIndex={-1}
-          style={{ height: VIEW }}
-          onScroll={(event) =>
-            setFirst(Math.floor(event.currentTarget.scrollTop / ROW))
-          }
-        >
+        <div className="big-body" role="rowgroup">
           <div role="presentation" style={{ height: rows.length * ROW }}>
             <div
               role="presentation"
