@@ -6,7 +6,6 @@
   --accent-text: var(--accent-color);
   --accent-foreground: #171717;
   --page-bg: #0d0f12;
-  --section-bg: #0d0f12;
   --surface-bg: #171a1f;
   --surface-muted: #111418;
   --text-primary: #f3f4f5;
@@ -18,7 +17,6 @@
 body.light {
   --accent-text: var(--accent-contrast);
   --page-bg: #f8f9fa;
-  --section-bg: #f8f9fa;
   --surface-bg: #fff;
   --surface-muted: #eceff2;
   --text-primary: #1b2026;
