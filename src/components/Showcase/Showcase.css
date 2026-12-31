@@ -76,16 +76,17 @@
 
 .big-table {
   --row: 40px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overflow-anchor: none;
   border: 1px solid var(--border-color);
   border-radius: 8px;
   font-variant-numeric: tabular-nums;
 }
 
-.big-scroll {
-  overflow-y: scroll;
-  outline: 0;
-  overflow-anchor: none;
+.big-table:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .big-row {
@@ -103,22 +104,23 @@
   text-align: right;
 }
 
-.big-scroll .big-row {
+.big-body .big-row {
   cursor: default;
 }
 
-.big-scroll .big-row[aria-selected="true"] {
+.big-body .big-row[aria-selected="true"] {
   background: var(--surface-muted);
 }
 
-.big-table:focus-visible .big-row[aria-selected="true"] {
+.big-table:focus .big-row[aria-selected="true"] {
   box-shadow: inset 3px 0 var(--accent-color);
 }
 
-/* Keeps the headings in line with the rows, which have a scrollbar. */
 .big-head {
-  overflow: hidden;
-  scrollbar-gutter: stable;
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--page-bg);
 }
 
 .big-head button {
@@ -174,6 +176,9 @@
 .sync-log {
   min-height: 6.6em;
   margin-top: 0.25rem;
+}
+
+.sync-log ol {
   list-style: none;
 }
 

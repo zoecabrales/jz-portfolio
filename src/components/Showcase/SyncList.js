@@ -145,14 +145,18 @@ const SyncList = () => {
           </li>
         ))}
       </ul>
-      <p className="sync-title">What the server sees</p>
-      <ol className="sync-log muted" role="log" aria-label="What the server sees">
-        {log.length ? (
-          log.map(({ key, text }) => <li key={key}>{text}</li>)
-        ) : (
-          <li>Nothing yet. Tick a bill.</li>
-        )}
-      </ol>
+      <p id="sync-title" className="sync-title">
+        What the server sees
+      </p>
+      <div className="sync-log muted" role="log" aria-labelledby="sync-title">
+        <ol>
+          {log.length ? (
+            log.map(({ key, text }) => <li key={key}>{text}</li>)
+          ) : (
+            <li>Nothing yet. Tick a bill.</li>
+          )}
+        </ol>
+      </div>
     </>
   );
 };
