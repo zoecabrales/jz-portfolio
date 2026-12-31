@@ -1,147 +1,142 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import "./ProjectModalStyles.css";
 import Photo from "../common/Photo";
-import { useTheme } from "../../context/ThemeContext";
 
-const ProjectModal = ({ isOpen, onClose, project }) => {
-  const { theme } = useTheme();
-  const modalRef = useRef(null);
-  const [currentImageIndex, setCurrentImageIndex] = React.useState(0);
+const isOutside = (element, { clientX, clientY }) => {
+  const box = element.getBoundingClientRect();
+  return (
+    clientX < box.left ||
+    clientX > box.right ||
+    clientY < box.top ||
+    clientY > box.bottom
+  );
+};
 
-  // Handle modal behavior
+/**
+ * A project's details, shown over the page while mounted. As a native dialog,
+ * the browser keeps the keyboard inside it, closes it on Escape and then
+ * returns to the button that opened it.
+ */
+const ProjectModal = ({ onClose, project }) => {
+  const dialog = useRef(null);
+  const pressedOutside = useRef(false);
+  const titleId = useId();
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
   useEffect(() => {
-    // Close modal on ESC key press
-    const handleEscKey = (event) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    // Find the navbar element
-    const navbar = document.querySelector(".header");
-    // Read before the body is fixed, which resets it to 0.
-    const scrollY = window.scrollY;
-
-    if (isOpen) {
-      document.addEventListener("keydown", handleEscKey);
-      // Prevent body scrolling when modal is open
-      document.body.style.overflow = "hidden";
-      document.body.style.position = "fixed";
-      document.body.style.width = "100%";
-      document.body.style.top = `-${scrollY}px`;
-
-      // Hide the navbar when modal is open
-      if (navbar) {
-        navbar.style.display = "none";
-      }
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleEscKey);
-      if (isOpen) {
-        document.body.style.overflow = "";
-        document.body.style.position = "";
-        document.body.style.width = "";
-        document.body.style.top = "";
-        window.scrollTo({ top: scrollY, behavior: "instant" });
-
-        // Show the navbar again when modal is closed
-        if (navbar) {
-          navbar.style.display = "";
-        }
-      }
-    };
-  }, [isOpen, onClose]);
-
-  if (!isOpen || !project) return null;
+    dialog.current.showModal();
+  }, []);
 
   const { title, text, tools, screenshots, view, source } = project;
 
+  // A click outside must also start there, so that selecting text and letting
+  // go outside doesn't close it.
+  const handlePointerDown = (event) => {
+    pressedOutside.current = isOutside(dialog.current, event);
+  };
+  const handleClick = (event) => {
+    if (
+      event.target === dialog.current &&
+      pressedOutside.current &&
+      isOutside(dialog.current, event)
+    ) {
+      dialog.current.close();
+    }
+  };
+
   return (
-    <div className={`modal-overlay ${theme}`}>
-      <div className="modal-container" ref={modalRef}>
-        <button
-          className="modal-close-btn"
-          onClick={onClose}
-          aria-label="Close modal"
-        >
-          &times;
-        </button>
+    <dialog
+      ref={dialog}
+      className="modal"
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onPointerDown={handlePointerDown}
+      onClick={handleClick}
+    >
+      <button
+        type="button"
+        className="modal-close-btn"
+        onClick={() => dialog.current.close()}
+        aria-label="Close"
+      >
+        &times;
+      </button>
 
-        <div className="modal-content">
-          <h2 className="modal-title">{title}</h2>
+      <div className="modal-content">
+        <h2 id={titleId} className="modal-title">
+          {title}
+        </h2>
 
-          {/* Main Image Display */}
-          <div className="modal-image-main">
-            {screenshots && screenshots.length > 0 && (
-              <Photo
-                key={currentImageIndex}
-                name={screenshots[currentImageIndex]}
-                alt={`${title} screenshot ${currentImageIndex + 1}`}
-                sizes="(min-width: 1160px) 1120px, 100vw"
-              />
-            )}
-          </div>
-
-          {/* Thumbnails Row */}
-          {screenshots && screenshots.length > 1 && (
-            <div className="modal-thumbnails">
-              {screenshots.map((screenshot, index) => (
-                <button
-                  type="button"
-                  key={index}
-                  className={`thumbnail ${
-                    index === currentImageIndex ? "active" : ""
-                  }`}
-                  onClick={() => setCurrentImageIndex(index)}
-                  aria-label={`Show ${title} screenshot ${index + 1}`}
-                  aria-pressed={index === currentImageIndex}
-                >
-                  <Photo name={screenshot} alt="" aria-hidden="true" sizes="80px" />
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="modal-info">
-            <div className="modal-description">
-              <h3>Description</h3>
-              <p>{text}</p>
-            </div>
-
-            <div className="modal-tech">
-              <h3>Technologies</h3>
-              <p>{tools?.replace(/^Tools Used:\s*/i, "")}</p>
-            </div>
-          </div>
-
-          {(source || view) && (
-            <div className="modal-actions">
-              {source && (
-                <a
-                  href={source}
-                  className="btn btn-outline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View code
-                </a>
-              )}
-              {view && (
-                <a
-                  href={view}
-                  className="btn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit live site
-                </a>
-              )}
-            </div>
+        {/* Main Image Display */}
+        <div className="modal-image-main">
+          {screenshots && screenshots.length > 0 && (
+            <Photo
+              key={currentImageIndex}
+              name={screenshots[currentImageIndex]}
+              alt={`${title} screenshot ${currentImageIndex + 1}`}
+              sizes="(min-width: 1160px) 1120px, 100vw"
+            />
           )}
         </div>
+
+        {/* Thumbnails Row */}
+        {screenshots && screenshots.length > 1 && (
+          <div className="modal-thumbnails">
+            {screenshots.map((screenshot, index) => (
+              <button
+                type="button"
+                key={index}
+                className={`thumbnail ${
+                  index === currentImageIndex ? "active" : ""
+                }`}
+                onClick={() => setCurrentImageIndex(index)}
+                aria-label={`Show ${title} screenshot ${index + 1}`}
+                aria-pressed={index === currentImageIndex}
+              >
+                <Photo name={screenshot} alt="" aria-hidden="true" sizes="80px" />
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="modal-info">
+          <div className="modal-description">
+            <h3>Description</h3>
+            <p>{text}</p>
+          </div>
+
+          <div className="modal-tech">
+            <h3>Technologies</h3>
+            <p>{tools?.replace(/^Tools Used:\s*/i, "")}</p>
+          </div>
+        </div>
+
+        {(source || view) && (
+          <div className="modal-actions">
+            {source && (
+              <a
+                href={source}
+                className="btn btn-outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View code
+              </a>
+            )}
+            {view && (
+              <a
+                href={view}
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit live site
+              </a>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </dialog>
   );
 };
 
