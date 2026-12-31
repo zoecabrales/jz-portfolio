@@ -6,7 +6,7 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 ## Publishing
 
 - Vercel deploys every push to `main`, so a push is a release. Ask before pushing.
-- Check with `npx react-scripts build` before committing.
+- Check with `npm run build` before committing.
 
 ## Code map
 
@@ -16,6 +16,8 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 - `src/components/Showcase/`: "Try the details" on the home page: a virtualised table, an offline save queue, a drag-and-drop
   board and a zoomable chart, without extra libraries. Each has a "View code" link to its file on `main`.
 - `src/components/data/caseStudies.js`: the projects on the home page and their case studies.
+- `scripts/pages.mjs`: runs after the build and gives each page its own title, description and link preview,
+  plus the sitemap. A new project needs a 1200 x 630 picture in `public/previews/<slug>.jpg`, or the build stops.
 - Playground (`/playground`): `src/routes/Playground.js`, the same portfolio as illustrated
   scrolling themes, downloaded only when opened. Everything below down to `LiveDemo` belongs to it.
 - `src/components/Navbar/Navbar.js`: the playground's menu, matched to its section ids.
