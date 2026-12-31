@@ -6,7 +6,7 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#121516" />
     <meta
       name="description"
       content="Jireh Zoe Cabrales is a frontend developer in Cebu, Philippines, building web and mobile apps with React and React Native."
@@ -30,9 +30,9 @@
       // Sets the colours before anything is drawn, so the page never flashes.
       // The key and the classes are shared with src/context/ThemeContext.js.
       (function () {
-        var theme = "light";
+        var theme = "dark";
         try {
-          if (localStorage.getItem("camp-theme") === "dark") theme = "dark";
+          if (localStorage.getItem("color-theme") === "light") theme = "light";
         } catch (error) {
           // Storage is blocked, so there is no saved choice.
         }
