@@ -48,7 +48,7 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
 
 - Titles start with a ticket number, `PORT-001` for issue #1. `.github/workflows/ticket-number.yml`
   adds it to new issues, and the labels for issues made from the Ticket form.
-- Every issue has one type label, as in Devo Reflect: `feature`, `fix`, `enhancement`, `security`,
-  `maintenance` or `documentation`. A priority label is optional: `priority: high`, `medium`
-  or `low`.
+- Every issue has one type label: `type: new feature`, `type: bug fix`, `type: enhancement`,
+  `type: security & privacy`, `type: checks & upkeep` or `type: documentation`.
+  A priority label is optional: `priority: high`, `medium` or `low`.
 - Write the body as **What happens**, **Notes** (optional) and **Done when**.

@@ -1,16 +1,16 @@
 name: Ticket
-description: A feature, fix, enhancement, security, maintenance or documentation ticket. It gets a PORT-number automatically.
+description: A new feature, bug fix, enhancement, security and privacy, checks and upkeep, or documentation ticket. It gets a PORT-number automatically.
 body:
   - type: dropdown
     id: type
     attributes:
       label: Type
       options:
-        - Feature
-        - Fix
+        - New feature
+        - Bug fix
         - Enhancement
-        - Security
-        - Maintenance
+        - Security & privacy
+        - Checks & upkeep
         - Documentation
     validations:
       required: true
@@ -26,7 +26,7 @@ body:
     id: what
     attributes:
       label: What happens
-      description: For a fix, what you saw and what you expected. Otherwise, why it is worth doing.
+      description: For a bug fix, what you saw and what you expected. Otherwise, why it is worth doing.
     validations:
       required: true
   - type: textarea
