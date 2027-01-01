@@ -43,3 +43,12 @@ The GitHub repo is `zoecabrales/jz-portfolio`.
   `src/assets/agent-camp.jpg` on phones. The demo itself lives in `~/agent-office`.
 - `src/components/data/`: text content shared by both (experience, certificates, contact links).
 - Colours, theme variables and buttons: `src/index.css` (dark, "night", by default; `body.light` is "day").
+
+## Issues
+
+- Titles start with a ticket number, `PORT-001` for issue #1. `.github/workflows/ticket-number.yml`
+  adds it to new issues, and the labels for issues made from the Ticket form.
+- Every issue has one type label, as in Devo Reflect: `feature`, `fix`, `enhancement`, `security`,
+  `maintenance` or `documentation`. A priority label is optional: `priority: high`, `medium`
+  or `low`.
+- Write the body as **What happens**, **Notes** (optional) and **Done when**.
