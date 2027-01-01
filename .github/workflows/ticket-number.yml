@@ -1,0 +1,38 @@
+# Gives every new issue a ticket number in its title (PORT-001 for issue #1)
+# and, for issues made from the Ticket form, its type and priority labels.
+name: Ticket number
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  number:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Number and label the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          ticket=$(printf 'PORT-%03d' "$NUMBER")
+          case "$TITLE" in
+            PORT-[0-9]*) ;;
+            *) gh issue edit "$NUMBER" --title "$ticket: $TITLE" ;;
+          esac
+          # The form writes "### <field>", a blank line, then the chosen option.
+          answer() { printf '%s\n' "$BODY" | tr -d '\r' | awk -v field="### $1" '$0 == field {getline; getline; print tolower($0); exit}'; }
+          type=$(answer Type)
+          case "$type" in
+            feature|fix|enhancement|security|maintenance|documentation) gh issue edit "$NUMBER" --add-label "$type" ;;
+          esac
+          priority=$(answer Priority)
+          case "$priority" in
+            high|medium|low) gh issue edit "$NUMBER" --add-label "priority: $priority" ;;
+          esac
