@@ -30,7 +30,7 @@ jobs:
           answer() { printf '%s\n' "$BODY" | tr -d '\r' | awk -v field="### $1" '$0 == field {getline; getline; print tolower($0); exit}'; }
           type=$(answer Type)
           case "$type" in
-            feature|fix|enhancement|security|maintenance|documentation) gh issue edit "$NUMBER" --add-label "$type" ;;
+            "new feature"|"bug fix"|enhancement|"security & privacy"|"checks & upkeep"|documentation) gh issue edit "$NUMBER" --add-label "type: $type" ;;
           esac
           priority=$(answer Priority)
           case "$priority" in
